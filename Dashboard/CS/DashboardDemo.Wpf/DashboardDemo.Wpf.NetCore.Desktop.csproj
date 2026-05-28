@@ -1,0 +1,277 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <ProjectGuid>{BFE2150B-2731-021E-258F-6FAEFA14125F}</ProjectGuid>
+    <EnableDefaultItems>False</EnableDefaultItems>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>True</UseWPF>
+    <UseWindowsForms>True</UseWindowsForms>
+    <EnableWindowsTargeting>True</EnableWindowsTargeting>
+    <Configurations>Debug;Release</Configurations>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>False</AppendTargetFrameworkToOutputPath>
+    <EmbeddedResourceUseDependentUponConvention>False</EmbeddedResourceUseDependentUponConvention>
+    <RootNamespace>DashboardDemo</RootNamespace>
+    <AssemblyName>DashboardDemo</AssemblyName>
+    <FileAlignment>512</FileAlignment>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <OutputType>WinExe</OutputType>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <IntermediateOutputPath>obj.NCD</IntermediateOutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <ErrorReport>prompt</ErrorReport>
+    <OutputPath>bin\DebugNetCoreDesktop\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;WPF;DEBUGTEST;</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <WarningLevel>4</WarningLevel>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <ErrorReport>prompt</ErrorReport>
+    <OutputPath>bin\ReleaseNetCoreDesktop\</OutputPath>
+    <DefineConstants>TRACE;WPF;</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Data\ChampionsLeagueStatistics.xml" />
+    <Resource Include="Data\CustomerSupport.xml" />
+    <Resource Include="Data\EnergyConsumption.xml" />
+    <Resource Include="Data\EnergyStatistics.xml" />
+    <Resource Include="Data\EUTradeOverview.xml" />
+    <Resource Include="Data\Financial.xml" />
+    <Resource Include="Data\HumanResources.xml" />
+    <Resource Include="Data\ProductDetails.xml" />
+    <Resource Include="Data\RevenueAnalysis.xml" />
+    <Resource Include="Data\RevenueByIndustry.xml" />
+    <Resource Include="Data\SalesDetails.xml" />
+    <Resource Include="Data\SalesOverview.xml" />
+    <Resource Include="Data\SalesPerformance.xml" />
+    <Resource Include="Data\WebsiteStatistics.xml" />
+    <Resource Include="Data\DataFederation.xml" />
+    <Resource Include="Data\DateFilterDemo.xml" />
+    <Resource Include="Data\YTDPerformance.xml" />
+    
+    <PackageReference Include="DevExpress.Wpf.Dashboard" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.1.2-beta-26148" />
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Data\DataGeneration\CustomerSupport.cs" />
+    <Compile Include="Data\DataGeneration\DataHelpers.cs" />
+    <Compile Include="Data\DataGeneration\HumanResources.cs" />
+    <Compile Include="Data\DataGeneration\RevenueAnalysis.cs" />
+    <Compile Include="Data\DataGeneration\SalesDataGenerator.cs" />
+    <Compile Include="Data\DataGeneration\SalesDetails.cs" />
+    <Compile Include="Data\DataGeneration\SalesOverview.cs" />
+    <Compile Include="Data\DataGeneration\SalesPerformance.cs" />
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\ChampionsLeagueStatisticsModule.xaml.cs">
+      <DependentUpon>ChampionsLeagueStatisticsModule.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\CustomerSupportModule.xaml.cs">
+      <DependentUpon>CustomerSupportModule.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\DataFederationModule.xaml.cs">
+      <DependentUpon>DataFederationModule.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\DateFilterModule.xaml.cs">
+      <DependentUpon>DateFilterModule.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\EnergyConsumptionModule.xaml.cs">
+      <DependentUpon>EnergyConsumptionModule.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\EnergyStatisticsModule.xaml.cs">
+      <DependentUpon>EnergyStatisticsModule.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\EUTradeOverviewModule.xaml.cs">
+      <DependentUpon>EUTradeOverviewModule.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\FinancialModule.xaml.cs">
+      <DependentUpon>FinancialModule.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\HumanResourcesModule.xaml.cs">
+      <DependentUpon>HumanResourcesModule.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\ProductDetailsModule.xaml.cs">
+      <DependentUpon>ProductDetailsModule.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\RevenueAnalysisModule.xaml.cs">
+      <DependentUpon>RevenueAnalysisModule.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\RevenueByIndustryModule.xaml.cs">
+      <DependentUpon>RevenueByIndustryModule.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\SalesDetailsModule.xaml.cs">
+      <DependentUpon>SalesDetailsModule.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\SalesOverviewModule.xaml.cs">
+      <DependentUpon>SalesOverviewModule.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\SalesPerformanceModule.xaml.cs">
+      <DependentUpon>SalesPerformanceModule.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\YTDPerformanceModule.xaml.cs">
+      <DependentUpon>YTDPerformanceModule.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\WebsiteStatisticsModule.xaml.cs">
+      <DependentUpon>WebsiteStatisticsModule.xaml</DependentUpon>
+    </Compile>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Modules\ChampionsLeagueStatisticsModule.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Modules\CustomerSupportModule.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Modules\DataFederationModule.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Modules\DateFilterModule.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Modules\EnergyConsumptionModule.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Modules\EnergyStatisticsModule.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Modules\EUTradeOverviewModule.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Modules\FinancialModule.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Modules\HumanResourcesModule.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Modules\ProductDetailsModule.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Modules\RevenueAnalysisModule.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Modules\RevenueByIndustryModule.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Modules\SalesDetailsModule.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Modules\SalesOverviewModule.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Modules\SalesPerformanceModule.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Modules\YTDPerformanceModule.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Modules\WebsiteStatisticsModule.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Modules\DashboardDemoModule.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="DemoTesting\Fixtures.cs" />
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <AppDesigner Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="demoicon.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{3259AA49-8AA1-44D3-9025-A0B520596A8C}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Dll\" />
+    <Folder Include="ViewModels\" />
+  </ItemGroup>
+  <PropertyGroup>
+    <EmbeddedResourceUseDependentUponConvention>false</EmbeddedResourceUseDependentUponConvention>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GenerateRuntimeConfigDevFile>true</GenerateRuntimeConfigDevFile>
+    <RunAnalyzersDuringBuild>false</RunAnalyzersDuringBuild>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+  </PropertyGroup>
+  <Target Name="SourceCode" BeforeTargets="PreBuildEvent"><ItemGroup><Resource Include="@(Page)" /></ItemGroup><ItemGroup><Resource Include="@(Compile)" /></ItemGroup></Target>
+  <ItemGroup></ItemGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

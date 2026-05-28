@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Dashboard CurrencyCulture="en-US">
+  <Title Text="Revenue by Industry" Alignment="Left"/>
+  <DataSources>
+    <ExtractFileDataSource ComponentName="dashboardExtractDataSource1" Name="Extract Data Source 1">
+      <FileName>RevenueByIndustry.dat</FileName>
+      <Parameters />
+      <SavedSchema>
+        <Column>
+          <Name>City</Name>
+          <Type>System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</Type>
+        </Column>
+        <Column>
+          <Name>Industry</Name>
+          <Type>System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</Type>
+        </Column>
+        <Column>
+          <Name>State</Name>
+          <Type>System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</Type>
+        </Column>
+        <Column>
+          <Name>Latitude</Name>
+          <Type>System.Double, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</Type>
+        </Column>
+        <Column>
+          <Name>Longitude</Name>
+          <Type>System.Double, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</Type>
+        </Column>
+        <Column>
+          <Name>Revenue</Name>
+          <Type>System.Decimal, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</Type>
+        </Column>
+      </SavedSchema>
+    </ExtractFileDataSource>
+  </DataSources>
+  <Items>
+    <GeoPointMap ComponentName="mapRevenueByCity" Name="Revenue by City" DataSource="dashboardExtractDataSource1" ShapefileArea="USA" ShapeTitleAttributeName="NAME" EnableClustering="true">
+      <InteractivityOptions MasterFilterMode="Multiple" />
+      <DataItems>
+        <Dimension DataMember="Latitude" DefaultId="DataItem0" />
+        <Dimension DataMember="Longitude" DefaultId="DataItem1" />
+        <Measure DataMember="Revenue" Name="Revenue" DefaultId="DataItem2" />
+        <Dimension DataMember="City" DefaultId="DataItem3" />
+        <Dimension DataMember="Industry" DefaultId="DataItem4" />
+      </DataItems>
+      <ViewArea TopLatitude="49.369672064487254" BottomLatitude="24.542349340056283" LeftLongitude="-124.70997774915153" RightLongitude="-66.987022055984482" CenterPointLatitude="37.995066405185554" CenterPointLongitude="-95.848499902568008" />
+      <MapLegend />
+      <WeightedLegend />
+      <Latitude DefaultId="DataItem0" />
+      <Longitude DefaultId="DataItem1" />
+      <TooltipDimensions>
+        <TooltipDimension DefaultId="DataItem3" />
+        <TooltipDimension DefaultId="DataItem4" />
+      </TooltipDimensions>
+      <Value DefaultId="DataItem2" />
+    </GeoPointMap>
+    <ListBox ComponentName="listBoxDashboardItem1" Name="Industry" DataSource="dashboardExtractDataSource1" EnableSearch="true">
+      <InteractivityOptions IgnoreMasterFilters="false" />
+      <DataItems>
+        <Dimension DataMember="Industry" DefaultId="DataItem0" />
+      </DataItems>
+      <FilterDimensions>
+        <Dimension DefaultId="DataItem0" />
+      </FilterDimensions>
+    </ListBox>
+  </Items>
+  <LayoutTree>
+    <LayoutGroup>
+      <LayoutItem DashboardItem="listBoxDashboardItem1" Weight="17.036379769299025" />
+      <LayoutItem DashboardItem="mapRevenueByCity" Weight="82.963620230700982" />
+    </LayoutGroup>
+  </LayoutTree>
+</Dashboard>

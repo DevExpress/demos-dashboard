@@ -1,0 +1,9 @@
+﻿using DevExpress.DashboardCommon;
+
+namespace DashboardMainDemo.Dashboards {
+    public partial class CustomerSupport : Dashboard {
+        public CustomerSupport() {
+            InitializeComponent();
+        }
+    }
+}

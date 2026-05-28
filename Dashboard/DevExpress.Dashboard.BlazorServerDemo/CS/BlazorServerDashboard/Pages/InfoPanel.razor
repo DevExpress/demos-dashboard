@@ -1,0 +1,66 @@
+<div class="@(Visible ? "demo-info-sidebar visible": "demo-info-sidebar")">
+    <div class="closeButton" role="button" tabindex="0" aria-label="Close information panel" @onclick="CloseInfoPanel" @onkeydown="HandleCloseKeydown">
+        <img src="Content/sidebar/icons/close-button.svg" alt="" aria-hidden="true" />
+    </div>
+    <div class="dx-dashboard-typography" style="height: calc(100% - 190px)">
+        <h1>DevExpress Dashboard Component</h1>
+        <p>This sample app demonstrates use of the DevExpress <a href="https://www.devexpress.com/products/net/dashboard/" target="_blank">Dashboard component</a> within Blazor Server.</p>
+        <p>To integrate DevExpress Dashboard in your next Blazor Server application, please refer to the following help topic: <a href="https://docs.devexpress.com/Dashboard/403029/get-started/build-web-dashboard-applications/create-a-blazor-server-dashboard-application" target="_blank">Create a Blazor Server Dashboard Application</a>.</p>
+
+        <h2>See Also</h2>
+
+        <ul>
+            <li>
+                <a href="https://www.devexpress.com/products/net/dashboard/?source=web-dashboard-demo" target="_blank">Dashboard Product Page</a>
+
+            </li>
+            <li>
+                <a href="https://docs.devexpress.com/Dashboard/403029/get-started/build-web-dashboard-applications/create-a-blazor-server-dashboard-application" target="_blank">Get Started with a Blazor Server Dashboard Application</a>
+            </li>
+            <li>
+                <a href="https://docs.devexpress.com/Dashboard/401892/get-started/build-web-dashboard-applications/create-a-blazor-webassembly-dashboard-application" target="_blank">Get Started with a Blazor WebAssembly Dashboard Application</a>
+            </li>
+            <li>
+                <a href="https://docs.devexpress.com/Dashboard/12049/Dashboard?source=web-dashboard-demo" target="_blank">Dashboard Documentation</a>
+            </li>
+        </ul>
+
+        <div>
+            <h2>Download Free Trial Today</h2>
+            <p>Get started today and <a href="https://go.devexpress.com/DevexpressDownload_UniversalTrial.aspx" target="_blank">download your 30-day trial</a> (includes 30 days of free technical support).</p>
+            <p>DevExpress BI Dashboard ships as part of <a href="https://www.devexpress.com/subscriptions/universal.xml" target="_blank">DevExpress Universal Subscription</a> and is backed by a 60 day unconditional money-back guarantee.</p>
+            <p>For immediate assistance, contact us by Email at <a href="mailto:info@devexpress.com">info@devexpress.com</a> or by phone at +1 (818) 844-3383 between 7:30am and 4:30pm Pacific Time.</p>
+        </div>
+    </div>
+</div>
+
+@code {
+
+    private bool visible;
+
+    void CloseInfoPanel() {
+        this.Visible = false;
+    }
+
+    void HandleCloseKeydown(KeyboardEventArgs e) {
+        if(e.Key == "Enter" || e.Code == "Space") {
+            CloseInfoPanel();
+        }
+    }
+
+#pragma warning disable BL0007
+    [Parameter]
+    public bool Visible {
+        get => visible;
+        set {
+            if(visible == value) return;
+            visible = value;
+            VisibleChanged.InvokeAsync(value);
+        }
+    }
+#pragma warning restore BL0007
+
+    [Parameter]
+    public EventCallback<bool> VisibleChanged { get; set; }
+}
+

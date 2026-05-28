@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>DashboardMainDemo</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="**" />
+    <Content Remove="**" />
+    <EmbeddedResource Remove="**" />
+    <None Remove="**" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_Data\**\*.dat" />
+    <Content Include="App_Data\**\*.db" />
+    <Content Include="App_Data\**\*.xlsx" />
+    <Content Include="App_Data\**\*.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="wwwroot\**\*.css" />
+    <Content Include="wwwroot\**\*.ico" />
+    <Content Include="wwwroot\**\*.jpg" />
+    <Content Include="wwwroot\**\*.js" />
+    <Content Include="wwwroot\**\*.svg" />
+    <Content Include="wwwroot\**\*.html" />
+    <Content Include="wwwroot\**\*.woff" />
+    <Content Include="wwwroot\**\*.woff2" />
+    <Content Include="wwwroot\**\*.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Controllers\**\*.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Startup.cs" />
+    <Content Include="appsettings.json" />
+    <Content Include="wwwroot\Content\map-marker.png" />
+    <Compile Include="Code\**\*.cs" />
+    <Content Include="Views\**\*.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="DevExpress.AspNetCore.Dashboard" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.Drawing.Skia" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+    <PackageReference Include="System.Drawing.Common" />
+  </ItemGroup>
+</Project>

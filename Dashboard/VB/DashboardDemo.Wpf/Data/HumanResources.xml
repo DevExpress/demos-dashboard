@@ -1,0 +1,237 @@
+﻿<?xml version="1.0"?>
+<Dashboard CurrencyCulture="en-US">
+  <Title Alignment="Left" Text="Human Resources"/>
+  <DataSources>
+    <ObjectDataSource ComponentName="dsDepartments">
+      <Name>Departments</Name>
+      <DataMember>DepartmentData</DataMember>
+    </ObjectDataSource>
+    <ObjectDataSource ComponentName="dsEmployees">
+      <Name>Employees</Name>
+      <DataMember>EmployeeData</DataMember>
+    </ObjectDataSource>
+  </DataSources>
+  <Items>
+    <Pie ComponentName="piePayrollStructureSum" LabelContentType="Argument" PieType="Donut" DataSource="dsEmployees" Group="groupDashboardItem2" ShowCaption="false" Name="Payroll Structure Summary">
+      <DataItems>
+        <Measure Name="Overtime" DefaultId="DataItem2" DataMember="Overtime"/>
+        <Measure Name="Bonus" DefaultId="DataItem1" DataMember="Bonus"/>
+        <Measure Name="Salary" DefaultId="DataItem0" DataMember="Salary"/>
+      </DataItems>
+      <Values>
+        <Value DefaultId="DataItem0"/>
+        <Value DefaultId="DataItem1"/>
+        <Value DefaultId="DataItem2"/>
+      </Values>
+    </Pie>
+    <Grid ComponentName="gridStaffTurnoverTime" DataSource="dsDepartments" Group="groupDashboardItem1" ShowCaption="false" Name="Staff Turnover through Time" IsMasterFilterCrossDataSource="true">
+      <InteractivityOptions IsDrillDownEnabled="true" MasterFilterMode="Single" IgnoreMasterFilters="true"/>
+      <DataItems>
+        <Measure DefaultId="DataItem5" DataMember="StaffTurnroverCritical" SummaryType="Average"/>
+        <Measure DefaultId="DataItem2" DataMember="StaffTurnrover" SummaryType="Average">
+          <NumericFormat FormatType="Percent"/>
+        </Measure>
+        <Dimension Name="Year" DefaultId="DataItem3" DataMember="CurrentDate"/>
+        <Dimension Name="Month" DefaultId="DataItem0" DataMember="CurrentDate" DateTimeGroupInterval="Month"/>
+        <Measure DefaultId="DataItem4" DataMember="StaffTurnrover" SummaryType="Average">
+          <NumericFormat FormatType="Percent"/>
+        </Measure>
+      </DataItems>
+      <FormatRules>
+        <GridItemFormatRule Name="FormatRule 1" DataItem="DataItem2">
+          <FormatConditionGradientRangeBar ValueType="Percent">
+            <RangeSet>
+              <Ranges>
+                <RangeInfo>
+                  <Value Value="0" Type="System.Decimal"/>
+                  <BarStyleSettings PredefinedColor="GradientYellow"/>
+                </RangeInfo>
+                <RangeInfo>
+                  <Value Value="20" Type="System.Decimal"/>
+                </RangeInfo>
+                <RangeInfo>
+                  <Value Value="40" Type="System.Decimal"/>
+                </RangeInfo>
+                <RangeInfo>
+                  <Value Value="60" Type="System.Decimal"/>
+                </RangeInfo>
+                <RangeInfo>
+                  <Value Value="80" Type="System.Decimal"/>
+                  <BarStyleSettings PredefinedColor="GradientRed"/>
+                </RangeInfo>
+              </Ranges>
+            </RangeSet>
+            <BarOptions ShowBarOnly="true"/>
+          </FormatConditionGradientRangeBar>
+        </GridItemFormatRule>
+      </FormatRules>
+      <GridColumns>
+        <GridDimensionColumn Name="Year" Weight="55.819501043633835">
+          <Dimension DefaultId="DataItem3"/>
+        </GridDimensionColumn>
+        <GridDimensionColumn Name="Month">
+          <Dimension DefaultId="DataItem0"/>
+        </GridDimensionColumn>
+        <GridMeasureColumn Name="Turnover" Weight="84.444886194215286">
+          <Measure DefaultId="DataItem2"/>
+          <Totals>
+            <Total Type="Auto"/>
+          </Totals>
+        </GridMeasureColumn>
+        <GridDeltaColumn Name="Turnover" Weight="84.735612762150879">
+          <ActualValue DefaultId="DataItem4"/>
+          <TargetValue DefaultId="DataItem5"/>
+          <DeltaOptions ValueType="ActualValue" ResultIndicationMode="WarningIfGreater"/>
+        </GridDeltaColumn>
+      </GridColumns>
+      <GridOptions ColumnWidthMode="Manual" ShowVerticalLines="false" ShowHorizontalLines="false" EnableBandedRows="true"/>
+    </Grid>
+    <Card ComponentName="cardStaffTurnoverByDept" DataSource="dsDepartments" Group="groupDashboardItem1" ShowCaption="false" Name=" Staff Turnover by Department" IsMasterFilterCrossDataSource="true" ContentLineCount="2" ContentArrangementMode="FixedColumnCount">
+      <InteractivityOptions MasterFilterMode="Single"/>
+      <DataItems>
+        <Dimension DefaultId="DataItem2" DataMember="Department"/>
+        <Measure DefaultId="DataItem1" DataMember="StaffTurnroverCritical" SummaryType="Average"/>
+        <Measure DefaultId="DataItem0" DataMember="StaffTurnrover" SummaryType="Average">
+          <NumericFormat FormatType="Percent"/>
+        </Measure>
+      </DataItems>
+      <FormatRules>
+        <CardItemDeltaFormatRule Name="Format Rule 1" LayoutItemApplyTo="PercentVariation" DeltaValueType="PercentVariation" CardId="DataItem0">
+          <FormatConditionTopBottom TopBottomType="Bottom" Rank="1">
+            <AppearanceSettings AppearanceType="FontGreen" />
+          </FormatConditionTopBottom>
+        </CardItemDeltaFormatRule>
+        <CardItemDeltaFormatRule Name="Format Rule 2" LayoutItemApplyTo="AbsoluteVariation" DeltaValueType="PercentVariation" CardId="DataItem0">
+          <FormatConditionTopBottom TopBottomType="Bottom" Rank="1">
+            <AppearanceSettings AppearanceType="FontGreen" />
+          </FormatConditionTopBottom>
+        </CardItemDeltaFormatRule>
+        <CardItemDeltaFormatRule Name="Format Rule 3" DeltaValueType="PercentVariation" CardId="DataItem0">
+          <FormatConditionTopBottom TopBottomType="Bottom" Rank="1">
+            <AppearanceSettings AppearanceType="FontGreen" />
+          </FormatConditionTopBottom>
+        </CardItemDeltaFormatRule>
+      </FormatRules>
+      <SeriesDimensions>
+        <SeriesDimension DefaultId="DataItem2"/>
+      </SeriesDimensions>
+      <Card Name="StaffTurnrover (Average) vs StaffTurnroverCritical (Average)">
+        <ActualValue DefaultId="DataItem0"/>
+        <TargetValue DefaultId="DataItem1"/>
+        <CardDeltaOptions ResultIndicationMode="WarningIfGreater"/>
+        <AbsoluteVariationNumericFormat FormatType="Percent" Precision="1"/>
+        <PercentVariationNumericFormat/>
+        <PercentOfTargetNumericFormat/>
+        <LayoutTemplate Type="Stretched">
+          <TopValue ValueType="ActualValue" DimensionIndex="0" Visible="true"/>
+          <MainValue ValueType="Title" DimensionIndex="0" Visible="true"/>
+          <SubValue ValueType="Subtitle" DimensionIndex="0" Visible="true"/>
+          <BottomValue1 ValueType="PercentVariation" DimensionIndex="0" Visible="true"/>
+          <BottomValue2 ValueType="AbsoluteVariation" DimensionIndex="0" Visible="true"/>
+          <DeltaIndicator Visible="true"/>
+          <Sparkline Visible="true"/>
+        </LayoutTemplate>
+      </Card>
+    </Card>
+    <Pie ComponentName="pieAbsenceReasonSum" LabelContentType="Argument" PieType="Donut" DataSource="dsEmployees" Group="groupDashboardItem3" ShowCaption="false" Name="Absence Reason Summary">
+      <DataItems>
+        <Measure Name="Sick Leave" DefaultId="DataItem1" DataMember="SickLeaveDays">
+          <NumericFormat FormatType="General"/>
+        </Measure>
+        <Measure Name="Vacation" DefaultId="DataItem0" DataMember="VacationDays">
+          <NumericFormat FormatType="General"/>
+        </Measure>
+      </DataItems>
+      <Values>
+        <Value DefaultId="DataItem0"/>
+        <Value DefaultId="DataItem1"/>
+      </Values>
+    </Pie>
+    <Chart ComponentName="chartPayrollStructure" DataSource="dsEmployees" Group="groupDashboardItem2" ShowCaption="false" Name="Payroll Structure for Top 5 Employees">
+      <DataItems>
+        <Dimension DefaultId="DataItem3" DataMember="Employee" TopNMeasure="DataItem0" TopNEnabled="true"/>
+        <Measure DefaultId="DataItem0" DataMember="Salary"/>
+        <Measure DefaultId="DataItem1" DataMember="Bonus"/>
+        <Measure DefaultId="DataItem2" DataMember="Overtime"/>
+      </DataItems>
+      <Arguments>
+        <Argument DefaultId="DataItem3"/>
+      </Arguments>
+      <Panes>
+        <Pane Name="Pane 1">
+          <AxisY Title="Value" TitleVisible="false"/>
+          <Series>
+            <Simple Name="Salary">
+              <Value DefaultId="DataItem0"/>
+            </Simple>
+            <Simple Name="Bonus">
+              <Value DefaultId="DataItem1"/>
+            </Simple>
+            <Simple Name="Overtime">
+              <Value DefaultId="DataItem2"/>
+            </Simple>
+          </Series>
+        </Pane>
+      </Panes>
+      <ChartLegend InsidePosition="TopRightVertical"/>
+      <AxisX Title="Top 5 Employees" TitleVisible="true"/>
+    </Chart>
+    <Chart ComponentName="chartAbsenseDuration" DataSource="dsEmployees" Group="groupDashboardItem3" ShowCaption="false" Name="Absence Duration for Top 5 Employees">
+      <DataItems>
+        <Dimension DefaultId="DataItem2" DataMember="Employee" TopNMeasure="DataItem0" TopNEnabled="true"/>
+        <Measure DefaultId="DataItem0" DataMember="VacationDays">
+          <NumericFormat FormatType="General"/>
+        </Measure>
+        <Measure DefaultId="DataItem1" DataMember="SickLeaveDays">
+          <NumericFormat FormatType="General"/>
+        </Measure>
+      </DataItems>
+      <Arguments>
+        <Argument DefaultId="DataItem2"/>
+      </Arguments>
+      <Panes>
+        <Pane Name="Pane 1">
+          <AxisY Title="Value" TitleVisible="false"/>
+          <Series>
+            <Simple Name="Vacation">
+              <Value DefaultId="DataItem0"/>
+            </Simple>
+            <Simple Name="Sick Leave">
+              <Value DefaultId="DataItem1"/>
+            </Simple>
+          </Series>
+        </Pane>
+      </Panes>
+      <AxisX Title="Top 5 Employees" TitleVisible="true"/>
+    </Chart>
+  </Items>
+  <Groups>
+    <Group ComponentName="groupDashboardItem2" Name="Payroll Structure">
+      <InteractivityOptions IgnoreMasterFilters="false" IsMasterFilter="true"/>
+    </Group>
+    <Group ComponentName="groupDashboardItem3" Name="Absence Duration">
+      <InteractivityOptions IgnoreMasterFilters="false" IsMasterFilter="true"/>
+    </Group>
+    <Group ComponentName="groupDashboardItem1" Name="Turnover">
+      <InteractivityOptions IgnoreMasterFilters="false" IsMasterFilter="true"/>
+    </Group>
+  </Groups>
+  <LayoutTree>
+    <LayoutGroup Weight="100">
+      <LayoutGroup Weight="79.3342845258602" DashboardItem="groupDashboardItem1" Orientation="Vertical">
+        <LayoutItem Weight="40.743382524199582" DashboardItem="cardStaffTurnoverByDept"/>
+        <LayoutItem Weight="44.131559133672994" DashboardItem="gridStaffTurnoverTime"/>
+      </LayoutGroup>
+      <LayoutGroup Weight="128.0577339421618" Orientation="Vertical">
+        <LayoutGroup Weight="83.640718071795717" DashboardItem="groupDashboardItem3">
+          <LayoutItem Weight="32.656139231538695" DashboardItem="chartAbsenseDuration"/>
+          <LayoutItem Weight="29.376712972386585" DashboardItem="pieAbsenceReasonSum"/>
+        </LayoutGroup>
+        <LayoutGroup Weight="112.43198926722455" DashboardItem="groupDashboardItem2">
+          <LayoutItem Weight="31.971126208513869" DashboardItem="chartPayrollStructure"/>
+          <LayoutItem Weight="28.624868139273591" DashboardItem="piePayrollStructureSum"/>
+        </LayoutGroup>
+      </LayoutGroup>
+    </LayoutGroup>
+  </LayoutTree>
+</Dashboard>

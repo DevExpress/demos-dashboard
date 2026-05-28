@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>DevExpress.Dashboard.BlazorServerDemo</AssemblyName>
+    <RootNamespace>DevExpress.Dashboard.BlazorServerDemo</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+    <PackageReference Include="System.Drawing.Common" />
+    <PackageReference Include="DevExpress.AspNetCore.Dashboard" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.Blazor.Dashboard" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.Drawing.Skia" VersionOverride="26.1.2-beta-26148" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="**" />
+    <Content Remove="**" />
+    <EmbeddedResource Remove="**" />
+    <None Remove="**" />
+  </ItemGroup>
+  
+  <ItemGroup>
+    <Content Include="App_Data\**\*.dat">
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+    <Content Include="App_Data\**\*.db">
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+    <Content Include="App_Data\**\*.xlsx">
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+    <Content Include="App_Data\**\*.xml">
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="wwwroot\**\*.css">
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+    <Content Include="wwwroot\**\*.ico">
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+    <Content Include="wwwroot\**\*.jpg">
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+    <Content Include="wwwroot\**\*.js">
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+    <Content Include="wwwroot\**\*.svg">
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+    <Content Include="wwwroot\**\*.html">
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <Content Include="*.razor" />
+    <Content Include="*.json" />
+    <Content Include="Properties\**\*.json" />
+    <Compile Include="Code\**\*.cs" />
+    <Content Include="Pages\**\*.cshtml" />
+    <Content Include="Pages\**\*.razor" />
+    <Content Include="Shared\**\*.razor" />
+    <Compile Include="Controllers\**\*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="wwwroot\Content\map-marker.png" />
+  </ItemGroup>
+</Project>

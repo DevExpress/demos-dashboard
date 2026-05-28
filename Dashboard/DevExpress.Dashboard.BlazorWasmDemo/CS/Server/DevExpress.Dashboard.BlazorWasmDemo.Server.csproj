@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>DevExpress.Dashboard.BlazorWasmDemo.Server</AssemblyName>
+    <RootNamespace>DevExpress.Dashboard.BlazorWasmDemo.Server</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" />
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+    <PackageReference Include="System.Drawing.Common" />
+    <PackageReference Include="DevExpress.AspNetCore.Dashboard" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.Drawing.Skia" VersionOverride="26.1.2-beta-26148" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Client\DevExpress.Dashboard.BlazorWasmDemo.Client.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="**" />
+    <Content Remove="**" />
+    <EmbeddedResource Remove="**" />
+    <None Remove="**" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_Data\**\*.dat">
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+    <Content Include="App_Data\**\*.db">
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+    <Content Include="App_Data\**\*.xlsx">
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+    <Content Include="App_Data\**\*.xml">
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <Content Include="*.json" />
+    <Content Include="Properties\**\*.json" />
+    <Compile Include="Code\**\*.cs" />
+    <Compile Include="Controllers\**\*.cs" />
+    <Content Include="wwwroot\**\*.jpg">
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+     </Content>
+  </ItemGroup>
+  
+</Project>

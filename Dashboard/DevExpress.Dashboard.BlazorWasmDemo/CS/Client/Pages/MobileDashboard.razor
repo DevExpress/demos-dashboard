@@ -1,0 +1,37 @@
+﻿@page "/MobileDashboard"
+@layout EmptyLayout
+@using System.Web
+@using System.Collections.Specialized
+@using Microsoft.Extensions.Primitives
+@using DevExpress.Blazor
+@inject NavigationManager NavManager
+
+@DxResourceManager.RegisterScripts((config) => {
+        config.Register(new DxResource("./Content/chart-line-options-extension.js", 800));
+        config.Register(new DxResource("./Content/online-map-item.js", 801));
+        config.Register(new DxResource("./Content/webpage-item.js", 802));
+        config.Register(new DxResource("./Content/save-as-extension.js", 803));
+        config.Register(new DxResource("./Content/d3-funnel/funnel-d3-item.js", 804));
+        config.Register(new DxResource("./Content/enable-mobile.js", 805));
+    })
+
+<DxDashboard Endpoint="dashboardControl"
+             WorkingMode="WorkingMode.ViewerOnly"
+             @bind-DashboardId="@dashboardId"
+             style="width: 100%; height: 100%;">
+    <DxJSCustomization Identifier="dxDemo.DashboardJsEvents"></DxJSCustomization>
+</DxDashboard>
+
+@code {
+    public string dashboardId;
+
+    protected override Task OnParametersSetAsync() {
+        NameValueCollection queryParameters = HttpUtility.ParseQueryString(new Uri(NavManager.Uri).Query);
+
+        string dashboardIdStringValue = queryParameters.Get("dashboardId");
+        if(!string.IsNullOrEmpty(dashboardIdStringValue))
+            dashboardId = dashboardIdStringValue;
+
+        return base.OnParametersSetAsync();
+    }
+}

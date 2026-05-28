@@ -1,0 +1,26 @@
+﻿@page "/Emulator"
+@inject NavigationManager NavigationManager
+
+<div class="phone-wrapper">
+    <iframe id="emulator" src="@MobileLayoutPageUrl"></iframe>
+</div>
+
+@code {
+    const string mobileDashboardUri = "MobileDashboard";
+
+    [CascadingParameter] public string DashboardId { get; set; }
+
+    string MobileLayoutPageUrl {
+        get {
+            var uriBuilder = new UriBuilder(NavigationManager.BaseUri);
+            uriBuilder.Path = mobileDashboardUri;
+
+            if (!string.IsNullOrEmpty(DashboardId)) {
+                uriBuilder.Query = "dashboardId=" + DashboardId;
+            }
+
+            string uri = uriBuilder.ToString();
+            return NavigationManager.ToAbsoluteUri(uri).ToString();
+        }
+    }
+}

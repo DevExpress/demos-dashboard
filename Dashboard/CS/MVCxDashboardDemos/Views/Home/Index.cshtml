@@ -1,0 +1,20 @@
+﻿@model DevExpress.DashboardWeb.WorkingMode
+<script>
+    function getDashboardControl() {
+        return MVCxDashboard.getDashboardControl();
+    }
+</script>
+
+@Html.DevExpress().Dashboard(settings => {
+    settings.Name = "MVCxDashboard";
+    settings.ControllerName = "DefaultDashboard";
+    settings.WorkingMode = Model;
+    settings.Width = Unit.Percentage(100);
+    settings.Height = Unit.Percentage(100);
+    settings.IncludeDashboardIdToUrl = true;
+    settings.IncludeDashboardStateToUrl = true;
+    settings.AllowInspectAggregatedData = true;
+    settings.AllowInspectRawData = true;
+    settings.ClientSideEvents.BeforeRender = "function (s) { onBeforeRender(s.getDashboardControl()); }";
+    settings.AllowCreateNewJsonConnection = true;
+}).GetHtml()

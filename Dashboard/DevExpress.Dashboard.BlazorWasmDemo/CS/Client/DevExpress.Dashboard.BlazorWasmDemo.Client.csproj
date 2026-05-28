@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>DevExpress.Dashboard.BlazorWasmDemo.Client</AssemblyName>
+    <RootNamespace>DevExpress.Dashboard.BlazorWasmDemo.Client</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" PrivateAssets="all" />
+    <PackageReference Include="DevExpress.Blazor.Dashboard" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="System.Net.Http.Json" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="**" />
+    <Content Remove="**" />
+    <EmbeddedResource Remove="**" />
+    <None Remove="**" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="wwwroot\**\*.css">
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+    <Content Include="wwwroot\**\*.ico">
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+    <Content Include="wwwroot\**\*.jpg">
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+    <Content Include="wwwroot\**\*.js">
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+    <Content Include="wwwroot\**\*.svg">
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+    <Content Include="wwwroot\**\*.html">
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <Content Include="*.razor" />
+    <Content Include="*.json" />
+    <Content Include="Properties\**\*.json" />
+    <Content Include="Pages\**\*.razor" />
+    <Content Include="Shared\**\*.razor" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="wwwroot\Content\map-marker.png" />
+  </ItemGroup>
+</Project>

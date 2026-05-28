@@ -1,0 +1,308 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Dashboard CurrencyCulture="en-US">
+  <Title Text="Sales Details" Alignment="Left" />
+  <DataSources>
+    <ObjectDataSource Name="Sales" ComponentName="dsSalesDetails">
+      <DataMember>DataItem</DataMember>
+      <CalculatedFields>
+        <CalculatedField Name="UnitsInStock" Expression="ToInt([UnitsReceived] - [UnitsSold] + [Returns])" DataType="Auto" />
+      </CalculatedFields>
+    </ObjectDataSource>
+  </DataSources>
+  <Items>
+    <Card ComponentName="cardSalesByProduct" Name="Sales by Product" ParentContainer="pageDashboardItem1" DataSource="dsSalesDetails" ContentLineCount="5">
+      <DataItems>
+        <Dimension DataMember="CurrentDate" DateTimeGroupInterval="Month" DefaultId="DataItem8" />
+        <Dimension DataMember="Product" DefaultId="DataItem7" />
+        <Dimension DataMember="Category" DefaultId="DataItem6" />
+        <Measure DataMember="ReturnsTarget" DefaultId="DataItem5" />
+        <Measure DataMember="Revenue" DefaultId="DataItem0" />
+        <Measure DataMember="Returns" DefaultId="DataItem4" />
+        <Measure DataMember="UnitsSoldTarget" DefaultId="DataItem3" />
+        <Measure DataMember="UnitsSold" DefaultId="DataItem2" />
+        <Measure DataMember="RevenueTarget" DefaultId="DataItem1" />
+        <Measure DataMember="UnitsInStock" DefaultId="DataItem9" />
+      </DataItems>
+      <HiddenMeasures>
+        <Measure DefaultId="DataItem9" />
+      </HiddenMeasures>
+      <FormatRules>
+        <CardItemDeltaFormatRule Name="Format Rule 1" CardId="DataItem0">
+          <FormatConditionRangeGradient ValueType="Percent">
+            <RangeSet>
+              <Ranges>
+                <RangeInfo>
+                  <Value Type="System.Decimal" Value="0" />
+                  <AppearanceSettings AppearanceType="GradientTransparent" />
+                </RangeInfo>
+                <RangeInfo>
+                  <Value Type="System.Decimal" Value="10" />
+                </RangeInfo>
+                <RangeInfo>
+                  <Value Type="System.Decimal" Value="20" />
+                </RangeInfo>
+                <RangeInfo>
+                  <Value Type="System.Decimal" Value="30" />
+                </RangeInfo>
+                <RangeInfo>
+                  <Value Type="System.Decimal" Value="40" />
+                </RangeInfo>
+                <RangeInfo>
+                  <Value Type="System.Decimal" Value="50" />
+                </RangeInfo>
+                <RangeInfo>
+                  <Value Type="System.Decimal" Value="60" />
+                </RangeInfo>
+                <RangeInfo>
+                  <Value Type="System.Decimal" Value="70" />
+                </RangeInfo>
+                <RangeInfo>
+                  <Value Type="System.Decimal" Value="80" />
+                </RangeInfo>
+                <RangeInfo>
+                  <Value Type="System.Decimal" Value="90" />
+                  <AppearanceSettings AppearanceType="GradientGreen" />
+                </RangeInfo>
+              </Ranges>
+            </RangeSet>
+          </FormatConditionRangeGradient>
+        </CardItemDeltaFormatRule>
+        <CardItemDeltaFormatRule Name="Format Rule 2" CardId="DataItem2">
+          <FormatConditionRangeGradient ValueType="Percent">
+            <RangeSet>
+              <Ranges>
+                <RangeInfo>
+                  <Value Type="System.Decimal" Value="0" />
+                  <AppearanceSettings AppearanceType="GradientTransparent" />
+                </RangeInfo>
+                <RangeInfo>
+                  <Value Type="System.Decimal" Value="10" />
+                </RangeInfo>
+                <RangeInfo>
+                  <Value Type="System.Decimal" Value="20" />
+                </RangeInfo>
+                <RangeInfo>
+                  <Value Type="System.Decimal" Value="30" />
+                </RangeInfo>
+                <RangeInfo>
+                  <Value Type="System.Decimal" Value="40" />
+                </RangeInfo>
+                <RangeInfo>
+                  <Value Type="System.Decimal" Value="50" />
+                </RangeInfo>
+                <RangeInfo>
+                  <Value Type="System.Decimal" Value="60" />
+                </RangeInfo>
+                <RangeInfo>
+                  <Value Type="System.Decimal" Value="70" />
+                </RangeInfo>
+                <RangeInfo>
+                  <Value Type="System.Decimal" Value="80" />
+                </RangeInfo>
+                <RangeInfo>
+                  <Value Type="System.Decimal" Value="90" />
+                  <AppearanceSettings AppearanceType="GradientGreen" />
+                </RangeInfo>
+              </Ranges>
+            </RangeSet>
+          </FormatConditionRangeGradient>
+        </CardItemDeltaFormatRule>
+        <CardItemDeltaFormatRule Name="Format Rule 3" CardId="DataItem4">
+          <FormatConditionRangeGradient ValueType="Percent">
+            <RangeSet>
+              <Ranges>
+                <RangeInfo>
+                  <Value Type="System.Decimal" Value="0" />
+                  <AppearanceSettings AppearanceType="GradientTransparent" />
+                </RangeInfo>
+                <RangeInfo>
+                  <Value Type="System.Decimal" Value="10" />
+                </RangeInfo>
+                <RangeInfo>
+                  <Value Type="System.Decimal" Value="20" />
+                </RangeInfo>
+                <RangeInfo>
+                  <Value Type="System.Decimal" Value="30" />
+                </RangeInfo>
+                <RangeInfo>
+                  <Value Type="System.Decimal" Value="40" />
+                </RangeInfo>
+                <RangeInfo>
+                  <Value Type="System.Decimal" Value="50" />
+                </RangeInfo>
+                <RangeInfo>
+                  <Value Type="System.Decimal" Value="60" />
+                </RangeInfo>
+                <RangeInfo>
+                  <Value Type="System.Decimal" Value="70" />
+                </RangeInfo>
+                <RangeInfo>
+                  <Value Type="System.Decimal" Value="80" />
+                </RangeInfo>
+                <RangeInfo>
+                  <Value Type="System.Decimal" Value="90" />
+                  <AppearanceSettings AppearanceType="GradientGreen" />
+                </RangeInfo>
+              </Ranges>
+            </RangeSet>
+          </FormatConditionRangeGradient>
+        </CardItemDeltaFormatRule>
+      </FormatRules>
+      <SeriesDimensions>
+        <SeriesDimension DefaultId="DataItem6" />
+        <SeriesDimension DefaultId="DataItem7" />
+      </SeriesDimensions>
+      <Card Name="Revenue vs Target">
+        <ActualValue DefaultId="DataItem0" />
+        <TargetValue DefaultId="DataItem1" />
+        <AbsoluteVariationNumericFormat />
+        <PercentVariationNumericFormat />
+        <PercentOfTargetNumericFormat />
+        <LayoutTemplate MinWidth="245" Type="Stretched">
+          <TopValue Visible="true" ValueType="ActualValue" DimensionIndex="0" />
+          <MainValue Visible="true" ValueType="Title" DimensionIndex="0" />
+          <SubValue Visible="true" ValueType="Subtitle" DimensionIndex="0" />
+          <BottomValue1 Visible="true" ValueType="PercentVariation" DimensionIndex="0" />
+          <BottomValue2 Visible="true" ValueType="AbsoluteVariation" DimensionIndex="0" />
+          <DeltaIndicator Visible="true" />
+          <Sparkline Visible="true" />
+        </LayoutTemplate>
+      </Card>
+      <Card Name="Units Sold vs Target">
+        <ActualValue DefaultId="DataItem2" />
+        <TargetValue DefaultId="DataItem3" />
+        <AbsoluteVariationNumericFormat />
+        <PercentVariationNumericFormat />
+        <PercentOfTargetNumericFormat />
+        <LayoutTemplate MinWidth="245" Type="Stretched">
+          <TopValue Visible="true" ValueType="ActualValue" DimensionIndex="0" />
+          <MainValue Visible="true" ValueType="Title" DimensionIndex="0" />
+          <SubValue Visible="true" ValueType="Subtitle" DimensionIndex="0" />
+          <BottomValue1 Visible="true" ValueType="PercentVariation" DimensionIndex="0" />
+          <BottomValue2 Visible="true" ValueType="AbsoluteVariation" DimensionIndex="0" />
+          <DeltaIndicator Visible="true" />
+          <Sparkline Visible="true" />
+        </LayoutTemplate>
+      </Card>
+      <Card Name="Returns vs Target">
+        <ActualValue DefaultId="DataItem4" />
+        <TargetValue DefaultId="DataItem5" />
+        <CardDeltaOptions ResultIndicationMode="LessIsGood" />
+        <AbsoluteVariationNumericFormat />
+        <PercentVariationNumericFormat />
+        <PercentOfTargetNumericFormat />
+        <LayoutTemplate MinWidth="245" Type="Stretched">
+          <TopValue Visible="true" ValueType="ActualValue" DimensionIndex="0" />
+          <MainValue Visible="true" ValueType="Title" DimensionIndex="0" />
+          <SubValue Visible="true" ValueType="Subtitle" DimensionIndex="0" />
+          <BottomValue1 Visible="true" ValueType="PercentVariation" DimensionIndex="0" />
+          <BottomValue2 Visible="true" ValueType="AbsoluteVariation" DimensionIndex="0" />
+          <DeltaIndicator Visible="true" />
+          <Sparkline Visible="true" />
+        </LayoutTemplate>
+      </Card>
+      <SparklineArgument DefaultId="DataItem8" />
+    </Card>
+    <ListBox ComponentName="listBoxCategory" Name="Category" DataSource="dsSalesDetails" ListBoxType="Radio">
+      <DataItems>
+        <Dimension DataMember="Category" DefaultId="DataItem0" />
+      </DataItems>
+      <FilterDimensions>
+        <Dimension DefaultId="DataItem0" />
+      </FilterDimensions>
+    </ListBox>
+    <ListBox ComponentName="listBoxState" Name="State" DataSource="dsSalesDetails" EnableSearch="true">
+      <DataItems>
+        <Dimension DataMember="State" DefaultId="DataItem0" />
+      </DataItems>
+      <FilterDimensions>
+        <Dimension DefaultId="DataItem0" />
+      </FilterDimensions>
+    </ListBox>
+    <TabContainer ComponentName="tabContainerDashboardItem1" Name="TabContainer 1">
+      <Pages>
+        <Page ComponentName="pageDashboardItem1" Name="Sales by Product">
+          <InteractivityOptions IgnoreMasterFilters="false" />
+        </Page>
+        <Page ComponentName="pageDashboardItem3" Name="Top 5 Products">
+          <InteractivityOptions IgnoreMasterFilters="false" />
+        </Page>
+      </Pages>
+    </TabContainer>
+    <Chart ComponentName="chartDashboardItem1" Name="Revenue" ParentContainer="pageDashboardItem3" DataSource="dsSalesDetails">
+      <DataItems>
+        <Dimension DataMember="Product" TopNEnabled="true" TopNMeasure="DataItem1" DefaultId="DataItem0" />
+        <Measure DataMember="Revenue" DefaultId="DataItem1" />
+        <Dimension DataMember="CurrentDate" DateTimeGroupInterval="DayMonthYear" DefaultId="DataItem2" />
+      </DataItems>
+      <SeriesDimensions>
+        <SeriesDimension DefaultId="DataItem0" />
+      </SeriesDimensions>
+      <Arguments>
+        <Argument DefaultId="DataItem2" />
+      </Arguments>
+      <Panes>
+        <Pane Name="Pane 1">
+          <Series>
+            <Simple SeriesType="Line">
+              <Value DefaultId="DataItem1" />
+            </Simple>
+          </Series>
+        </Pane>
+      </Panes>
+    </Chart>
+    <Chart ComponentName="chartDashboardItem2" Name="Returns" ParentContainer="pageDashboardItem3" DataSource="dsSalesDetails">
+      <DataItems>
+        <Dimension DataMember="Product" TopNEnabled="true" TopNMeasure="DataItem1" DefaultId="DataItem0" />
+        <Measure DataMember="Returns" DefaultId="DataItem1" />
+        <Dimension DataMember="CurrentDate" DateTimeGroupInterval="DayMonthYear" DefaultId="DataItem2" />
+      </DataItems>
+      <SeriesDimensions>
+        <SeriesDimension DefaultId="DataItem0" />
+      </SeriesDimensions>
+      <Arguments>
+        <Argument DefaultId="DataItem2" />
+      </Arguments>
+      <Panes>
+        <Pane Name="Pane 1">
+          <Series>
+            <Simple SeriesType="Line">
+              <Value DefaultId="DataItem1" />
+            </Simple>
+          </Series>
+        </Pane>
+      </Panes>
+    </Chart>
+  </Items>
+  <LayoutTree>
+    <LayoutGroup Weight="100">
+      <LayoutGroup Orientation="Vertical" Weight="15.971606033717835">
+        <LayoutItem DashboardItem="listBoxCategory" Weight="28" />
+        <LayoutItem DashboardItem="listBoxState" Weight="72" />
+      </LayoutGroup>
+      <LayoutTabContainer DashboardItem="tabContainerDashboardItem1" Weight="84.028393966282167">
+        <LayoutTabPage DashboardItem="pageDashboardItem1">
+          <LayoutItem DashboardItem="cardSalesByProduct" Weight="89.863699102829543" />
+        </LayoutTabPage>
+        <LayoutTabPage DashboardItem="pageDashboardItem3">
+          <LayoutGroup Orientation="Vertical" Weight="84.028393966282167">
+            <LayoutItem DashboardItem="chartDashboardItem1" Weight="84.028393966282167" />
+            <LayoutItem DashboardItem="chartDashboardItem2" Weight="84.028393966282167" />
+          </LayoutGroup>
+        </LayoutTabPage>
+      </LayoutTabContainer>
+    </LayoutGroup>
+  </LayoutTree>
+  <UserData>
+    <DashboardDescriptionData>
+      <Description>
+        <p>The dashboard provides an in-depth view of sales data.</p>
+        <p>Use list boxes to view data for individual categories and states. The cards display sales by product.  Use the Values button in the caption to switch between the Revenue, Units Sold, and Returns.</p>
+      </Description>
+      <Links>
+        <Link href="https://docs.devexpress.com/Dashboard/117367/web-dashboard/create-dashboards-on-the-web/dashboard-item-settings/filter-elements/filter-elements-overview">Filter elements</Link>
+        <Link href="https://docs.devexpress.com/Dashboard/117163/web-dashboard/create-dashboards-on-the-web/dashboard-item-settings/cards">Cards</Link>
+      </Links>
+    </DashboardDescriptionData>
+  </UserData>
+</Dashboard>

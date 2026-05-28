@@ -1,0 +1,109 @@
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using DevExpress.AspNetCore;
+using DevExpress.DashboardAspNetCore;
+using DevExpress.DashboardCommon;
+using DevExpress.DashboardWeb;
+using DevExpress.Security.Resources;
+using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using System;
+using System.Globalization;
+using System.IO;
+using DashboardMainDemo;
+using System.Runtime.InteropServices;
+using DevExpress.Data;
+
+namespace DevExpress.Dashboard.BlazorWasmDemo.Server {
+    public class Startup {
+        public Startup(IConfiguration configuration, IWebHostEnvironment hostingEnvironment) {
+            Configuration = configuration;
+            Env = hostingEnvironment;
+
+            var dataDirectory = Path.Combine(hostingEnvironment.ContentRootPath, "App_Data");
+            AppDomain.CurrentDomain.SetData("DataDirectory", dataDirectory);
+
+            var cultureInfo = new CultureInfo("en-US");
+            CultureInfo.DefaultThreadCurrentCulture = cultureInfo;
+            CultureInfo.DefaultThreadCurrentUICulture = cultureInfo;
+
+            AccessSettings.DataResources.SetRules(
+                DirectoryAccessRule.Allow(dataDirectory, Path.Combine(hostingEnvironment.WebRootPath, "Content")),
+                UrlAccessRule.Deny());
+            AccessSettings.StaticResources.SetRules(
+                new DirectoryAccessRule(AccessPermission.Allow, new string[] { hostingEnvironment.WebRootPath }),
+                UrlAccessRule.Deny());
+            AsyncDownloadPolicy.SuppressAll();
+
+            DashboardExportSettings.CompatibilityMode = DashboardExportCompatibilityMode.Restricted;
+        }
+
+        public IConfiguration Configuration { get; }
+        public IWebHostEnvironment Env { get; }
+
+        public void ConfigureServices(IServiceCollection services) {
+            SetupPangoCrossPlatformEngine();
+            services.AddRazorPages();
+            services
+                .AddResponseCompression()
+                .AddDistributedMemoryCache()
+                .AddSession()
+                .AddDevExpressControls()
+                .AddControllersWithViews();
+            services.AddScoped((IServiceProvider serviceProvider) => {
+                var configurator = new DashboardConfigurator();
+                configurator.SetDashboardStorage(serviceProvider.GetService<SessionDashboardStorage>());
+                //configurator.SetDashboardStorage(new DashboardFileStorage(Path.Combine(Env.ContentRootPath, "App_Data", "Dashboards"))); // Uncomment this line to use the App_Data/Dashboards folder to store dashboards.
+
+                DataSourceInMemoryStorage dataSourceStorage = new DataSourceInMemoryStorage();
+                dataSourceStorage.RegisterDataSource(DataSourceGenerator.CreateNWindDataSource().SaveToXml());
+                configurator.SetDataSourceStorage(dataSourceStorage);
+                configurator.SetConnectionStringsProvider(serviceProvider.GetService<SessionConnectionStringsStorage>());
+                configurator.CustomExport += (s, e) => { 
+                    ChartLineOptionsExtension.UpdateExportControl(e); 
+                };
+                configurator.DataLoading += (s, e) => {
+                    DataLoader.LoadData(e);
+                };
+                return configurator;
+            });
+
+            services.TryAddSingleton<IHttpContextAccessor, HttpContextAccessor>();
+            services.AddScoped<SessionDashboardStorage>();
+            services.AddScoped<SessionConnectionStringsStorage>();
+        }
+
+        // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
+        public void Configure(IApplicationBuilder app, IWebHostEnvironment env) {
+            if(env.IsDevelopment()) {
+                app.UseDeveloperExceptionPage();
+                app.UseWebAssemblyDebugging();
+            } else {
+                app.UseExceptionHandler("/Error");
+                // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+                app.UseHsts();
+            }
+
+            app.UseBlazorFrameworkFiles();
+            app.UseStaticFiles();
+
+            app.UseResponseCompression();
+            app.UseSession();
+            app.UseDevExpressControls();
+            app.UseRouting();
+            app.UseEndpoints(endpoints => {
+                endpoints.MapDashboardRoute("dashboardControl", "DefaultDashboard");
+                endpoints.MapRazorPages();
+                endpoints.MapFallbackToFile("index.html");
+            });
+        }
+        void SetupPangoCrossPlatformEngine() {
+            if(!RuntimeInformation.IsOSPlatform(OSPlatform.Windows)) {
+                DevExpress.Drawing.Settings.DrawingEngine = DevExpress.Drawing.DrawingEngine.Skia;
+            }
+        }
+    }
+}

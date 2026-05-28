@@ -1,0 +1,712 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="16.0" DefaultTargets="Build">
+  <PropertyGroup>
+    <OptionInfer>On</OptionInfer>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{F40917EE-27A4-4F8C-BA7C-CC58C66E4BB7}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>
+    </RootNamespace>
+    <AssemblyName>DashboardMainDemo</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ApplicationIcon>AppIcon.ico</ApplicationIcon>
+    <BaseIntermediateOutputPath>obj_netFW</BaseIntermediateOutputPath>
+    <DoNotCopyLocalIfInGac>true</DoNotCopyLocalIfInGac>
+    <ConvertToNet8Windows />
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>true</Prefer32Bit>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG,TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="DevExpress.DataAccess.v26.1.UI">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Images.v26.1">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Printing.v26.1.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.BonusSkins.v26.1">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Charts.v26.1.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.CodeParser.v26.1">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Dashboard.v26.1.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Dashboard.v26.1.Win">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Data.Desktop.v26.1">
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Data.v26.1">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Drawing.v26.1">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.DataAccess.v26.1">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.PivotGrid.v26.1.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.RichEdit.v26.1.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.TreeMap.v26.1.Core">
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Tutorials.v26.1">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Utils.v26.1">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Xpo.v26.1">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.XtraBars.v26.1">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.XtraCharts.v26.1">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.XtraCharts.v26.1.UI">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.XtraCharts.v26.1.Wizard">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.XtraEditors.v26.1">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.XtraGauges.v26.1.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.XtraGauges.v26.1.Win">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.XtraGrid.v26.1">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.XtraLayout.v26.1">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.XtraPivotGrid.v26.1">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.XtraReports.v26.1">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.XtraRichEdit.v26.1">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.XtraTreeList.v26.1">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.XtraTreeMap.v26.1.UI">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.XtraTreeMap.v26.1">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.XtraWizard.v26.1">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Office.v26.1.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.XtraMap.v26.1">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Map.v26.1.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.ComponentModel.DataAnnotations">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Data">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Deployment">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Drawing">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Windows.Forms">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Xml">
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="DashboardDesignerForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DashboardDesignerForm.Designer.vb">
+      <DependentUpon>DashboardDesignerForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboards\DataFederation.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dashboards\DataFederation.Designer.vb">
+      <DependentUpon>DataFederation.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboards\YTDPerformance.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dashboards\YTDPerformance.Designer.vb">
+      <DependentUpon>YTDPerformance.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboards\DateFilter.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dashboards\DateFilter.Designer.vb">
+      <DependentUpon>DateFilter.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboards\WindowCalculations.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dashboards\WindowCalculations.Designer.vb">
+      <DependentUpon>WindowCalculations.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Data\AzureMapKeyHelper.vb" />
+    <Compile Include="Data\CustomItemModulesData.vb" />
+    <Compile Include="Data\DashboardDemoDataGenerator.vb" />
+    <Compile Include="Data\MonthlySalesDataGenerator.vb" />
+    <Compile Include="DemoCenter\DashboardRibbonMenuManager.vb" />
+    <Compile Include="Dashboards\Financial.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dashboards\Financial.Designer.vb">
+      <DependentUpon>Financial.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboards\EUTradeOverview.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dashboards\EUTradeOverview.Designer.vb">
+      <DependentUpon>EUTradeOverview.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboards\ChampionsLeagueStatistics.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dashboards\ChampionsLeagueStatistics.Designer.vb">
+      <DependentUpon>ChampionsLeagueStatistics.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboards\EnergyConsumption.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dashboards\EnergyConsumption.Designer.vb">
+      <DependentUpon>EnergyConsumption.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboards\EnergyStatistics.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dashboards\EnergyStatistics.Designer.vb">
+      <DependentUpon>EnergyStatistics.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboards\CustomerSupport.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dashboards\CustomerSupport.Designer.vb">
+      <DependentUpon>CustomerSupport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboards\HumanResources.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dashboards\HumanResources.Designer.vb">
+      <DependentUpon>HumanResources.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboards\ProductDetails.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dashboards\ProductDetails.Designer.vb">
+      <DependentUpon>ProductDetails.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboards\RevenueAnalysis.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dashboards\RevenueAnalysis.Designer.vb">
+      <DependentUpon>RevenueAnalysis.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboards\SalesDetails.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dashboards\SalesDetails.Designer.vb">
+      <DependentUpon>SalesDetails.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboards\SalesOverview.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dashboards\SalesOverview.Designer.vb">
+      <DependentUpon>SalesOverview.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboards\SalesPerformance.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dashboards\SalesPerformance.Designer.vb">
+      <DependentUpon>SalesPerformance.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboards\RevenueByIndustry.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dashboards\RevenueByIndustry.Designer.vb">
+      <DependentUpon>RevenueByIndustry.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboards\WebsiteStatistics.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dashboards\WebsiteStatistics.designer.vb">
+      <DependentUpon>WebsiteStatistics.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Data\EnergyConsumption.vb" />
+    <Compile Include="Data\EnergyStatictics.vb" />
+    <Compile Include="Data\RevenueByIndustry.vb" />
+    <Compile Include="Data\SalesDataGenerator.vb" />
+    <Compile Include="Data\SalesDetails.vb" />
+    <Compile Include="Data\CustomerSupport.vb" />
+    <Compile Include="Data\DataHelpers.vb" />
+    <Compile Include="Data\DataLoader.vb" />
+    <Compile Include="Data\HumanResources.vb" />
+    <Compile Include="Data\RevenueAnalysis.vb" />
+    <Compile Include="Data\SalesOverview.vb" />
+    <Compile Include="Data\SalesPerformance.vb" />
+    <Compile Include="Data\WebsiteStatistics.vb" />
+    <Compile Include="DemoCenter\Helpers.vb" />
+    <Compile Include="DemosRegistration.vb" />
+    <Compile Include="ExtensionModules\CustomerSupportExtensionModules.vb" />
+    <Compile Include="ExtensionModules\CustomItems\SankeyChart\SankeyItemControlProvider.vb" />
+    <Compile Include="ExtensionModules\CustomItems\SankeyChart\SankeyItemMetadata.vb" />
+    <Compile Include="ExtensionModules\CustomItems\SankeyChart\SankeyItemExtensionModule.vb" />
+    <Compile Include="ExtensionModules\CustomItems\SunburstChart\SunburstItemControlProvider.vb" />
+    <Compile Include="ExtensionModules\CustomItems\SunburstChart\SunburstItemExtensionModule.vb" />
+    <Compile Include="ExtensionModules\CustomItems\SunburstChart\SunburstItemMetadata.vb" />
+    <Compile Include="ExtensionModules\CustomItems\WaypointMap\WaypointMapItemExtensionModule.vb" />
+    <Compile Include="ExtensionModules\CustomItems\WaypointMap\WaypointMapItemControlProvider.vb" />
+    <Compile Include="ExtensionModules\CustomItems\WaypointMap\WaypointMapItemMetadata.vb" />
+    <Compile Include="Forms\SalesDetailsPopupForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\SalesDetailsPopupForm.Designer.vb">
+      <DependentUpon>SalesDetailsPopupForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frmMain.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\About.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\About.Designer.vb">
+      <DependentUpon>About.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\DataFederation.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\DataFederation.Designer.vb">
+      <DependentUpon>DataFederation.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\CustomItems.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\CustomItems.Designer.vb">
+      <DependentUpon>CustomItems.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\YTDPerformance.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\YTDPerformance.Designer.vb">
+      <DependentUpon>YTDPerformance.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\DateFilter.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\DateFilter.Designer.vb">
+      <DependentUpon>DateFilter.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\EUTradeOverview.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\EUTradeOverview.Designer.vb">
+      <DependentUpon>EUTradeOverview.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\ChampionsLeagueStatistics.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\ChampionsLeagueStatistics.Designer.vb">
+      <DependentUpon>ChampionsLeagueStatistics.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\EnergyConsumption.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\EnergyConsumption.Designer.vb">
+      <DependentUpon>EnergyConsumption.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\EnergyStatistics.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\EnergyStatistics.Designer.vb">
+      <DependentUpon>EnergyStatistics.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\ProductDetails.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\ProductDetails.Designer.vb">
+      <DependentUpon>ProductDetails.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\SalesDetails.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\SalesDetails.Designer.vb">
+      <DependentUpon>SalesDetails.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\CustomerSupport.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\CustomerSupport.Designer.vb">
+      <DependentUpon>CustomerSupport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\DashboardTutorialControl.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\DashboardTutorialControl.Designer.vb">
+      <DependentUpon>DashboardTutorialControl.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\HumanResources.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\HumanResources.Designer.vb">
+      <DependentUpon>HumanResources.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\RevenueAnalysis.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\RevenueAnalysis.Designer.vb">
+      <DependentUpon>RevenueAnalysis.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\Financial.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\Financial.Designer.vb">
+      <DependentUpon>Financial.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\WindowCalculations.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\WindowCalculations.Designer.vb">
+      <DependentUpon>WindowCalculations.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\SalesOverview.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\SalesOverview.Designer.vb">
+      <DependentUpon>SalesOverview.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\SalesPerformance.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\SalesPerformance.Designer.vb">
+      <DependentUpon>SalesPerformance.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\RevenueByIndustry.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\RevenueByIndustry.Designer.vb">
+      <DependentUpon>RevenueByIndustry.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\WebsiteStatistics.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\WebsiteStatistics.designer.vb">
+      <DependentUpon>WebsiteStatistics.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Program.vb" />
+    <Compile Include="Properties\AssemblyInfo.vb" />
+    <EmbeddedResource Include="DashboardDesignerForm.resx">
+      <DependentUpon>DashboardDesignerForm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\CustomItems.xml">
+      <LogicalName>DashboardMainDemo.Dashboards.CustomItems.xml</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\DataFederation.resx">
+      <DependentUpon>DataFederation.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\YTDPerformance.resx">
+      <DependentUpon>YTDPerformance.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\DateFilter.resx">
+      <DependentUpon>DateFilter.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\EUTradeOverview.resx">
+      <DependentUpon>EUTradeOverview.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\ChampionsLeagueStatistics.resx">
+      <DependentUpon>ChampionsLeagueStatistics.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\EnergyConsumption.resx">
+      <DependentUpon>EnergyConsumption.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\EnergyStatistics.resx">
+      <DependentUpon>EnergyStatistics.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\CustomerSupport.resx">
+      <DependentUpon>CustomerSupport.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\Financial.resx">
+      <DependentUpon>Financial.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\HumanResources.resx">
+      <DependentUpon>HumanResources.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\ProductDetails.resx">
+      <DependentUpon>ProductDetails.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\RevenueAnalysis.resx">
+      <DependentUpon>RevenueAnalysis.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\SalesDetails.resx">
+      <DependentUpon>SalesDetails.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\WindowCalculations.resx">
+      <DependentUpon>WindowCalculations.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\SalesOverview.resx">
+      <DependentUpon>SalesOverview.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\SalesPerformance.resx">
+      <DependentUpon>SalesPerformance.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\RevenueByIndustry.resx">
+      <DependentUpon>RevenueByIndustry.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\WebsiteStatistics.resx">
+      <DependentUpon>WebsiteStatistics.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\SalesDetailsPopupForm.resx">
+      <DependentUpon>SalesDetailsPopupForm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Modules\DashboardTutorialControl.resx">
+      <DependentUpon>DashboardTutorialControl.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+      <CustomToolNamespace>DashboardMainDemo.Properties</CustomToolNamespace>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <None Include="App.config" />
+    <None Include="Data\ChampionsLeagueStatistics.dat">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Data\EUTradeOverview.dat">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Data\Financial.xlsx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Data\ProductDetails.dat">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Data\SalesOverviewSensitiveData.xlsx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Modules\About.resx">
+      <DependentUpon>About.vb</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Images\Logo-Light.png" />
+    <EmbeddedResource Include="Images\Logo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="AppIcon.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Images\EditDashboard.svg">
+      <LogicalName>DashboardMainDemo.Images.EditDashboard.svg</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Images\AzureMapLogo.png">
+      <LogicalName>DashboardMainDemo.Images.AzureMapLogo.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Images\SankeyCustomItem.svg">
+      <LogicalName>DashboardMainDemo.Images.SankeyCustomItem.svg</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Images\WaypointCustomItem.svg">
+      <LogicalName>DashboardMainDemo.Images.WaypointCustomItem.svg</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Images\SunburstCustomItem.svg">
+      <LogicalName>DashboardMainDemo.Images.SunburstCustomItem.svg</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Images\USA.svg">
+      <LogicalName>DashboardMainDemo.Images.USA.svg</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Images\LineType.svg">
+      <LogicalName>DashboardMainDemo.Images.LineType.svg</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="DevExpress.DevAV.v26.1.Data">
+      <HintPath></HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+  <!--ONLY NETCORE3  
+    <PropertyGroup>
+        <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+        <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+        <GenerateRuntimeConfigDevFile>true</GenerateRuntimeConfigDevFile>
+    </PropertyGroup>
+ONLY NETCORE3-->
+  <!--ONLY NETCORE3
+<ItemGroup>
+  <PackageReference Include="DevExpress.Design.Nuget" Condition="$(DEMO_REMOVE)==''" />
+  <PackageReference Include="System.Data.SqlClient" />
+</ItemGroup>
+ONLY NETCORE3-->
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

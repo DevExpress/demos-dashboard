@@ -1,0 +1,535 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <ProjectGuid>{DB492DEE-FB53-0D97-012A-7AD3DF7A238F}</ProjectGuid>
+    <EnableDefaultItems>False</EnableDefaultItems>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>True</UseWPF>
+    <UseWindowsForms>True</UseWindowsForms>
+    <EnableWindowsTargeting>True</EnableWindowsTargeting>
+    <Configurations>Debug;Release</Configurations>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>False</AppendTargetFrameworkToOutputPath>
+    <EmbeddedResourceUseDependentUponConvention>False</EmbeddedResourceUseDependentUponConvention>
+    <RootNamespace>DashboardMainDemo</RootNamespace>
+    <AssemblyName>DashboardMainDemo</AssemblyName>
+    <FileAlignment>512</FileAlignment>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <OutputType>WinExe</OutputType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ApplicationIcon>AppIcon.ico</ApplicationIcon>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <IntermediateOutputPath>obj.NCD</IntermediateOutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <WarningLevel>4</WarningLevel>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <ErrorReport>prompt</ErrorReport>
+    <OutputPath>bin\DebugNetCoreDesktop\</OutputPath>
+    <DefineConstants>DEBUG;TRACE;</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <WarningLevel>4</WarningLevel>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <ErrorReport>prompt</ErrorReport>
+    <OutputPath>bin\ReleaseNetCoreDesktop\</OutputPath>
+    <DefineConstants>TRACE;</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="DevExpress.Win.BonusSkins" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.Win.Dashboard.Design" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.Win.Demos" VersionOverride="26.1.2-beta-26148" />
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="DashboardDesignerForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DashboardDesignerForm.Designer.cs">
+      <DependentUpon>DashboardDesignerForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboards\DataFederation.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dashboards\DataFederation.Designer.cs">
+      <DependentUpon>DataFederation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboards\YTDPerformance.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dashboards\YTDPerformance.Designer.cs">
+      <DependentUpon>YTDPerformance.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboards\DateFilter.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dashboards\DateFilter.Designer.cs">
+      <DependentUpon>DateFilter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboards\WindowCalculations.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dashboards\WindowCalculations.Designer.cs">
+      <DependentUpon>WindowCalculations.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Data\AzureMapKeyHelper.cs" />
+    <Compile Include="Data\CustomItemModulesData.cs" />
+    <Compile Include="Data\DashboardDemoDataGenerator.cs" />
+    <Compile Include="Data\MonthlySalesDataGenerator.cs" />
+    <Compile Include="DemoCenter\DashboardRibbonMenuManager.cs" />
+    <Compile Include="Dashboards\Financial.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dashboards\Financial.Designer.cs">
+      <DependentUpon>Financial.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboards\EUTradeOverview.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dashboards\EUTradeOverview.Designer.cs">
+      <DependentUpon>EUTradeOverview.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboards\ChampionsLeagueStatistics.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dashboards\ChampionsLeagueStatistics.Designer.cs">
+      <DependentUpon>ChampionsLeagueStatistics.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboards\EnergyConsumption.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dashboards\EnergyConsumption.Designer.cs">
+      <DependentUpon>EnergyConsumption.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboards\EnergyStatistics.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dashboards\EnergyStatistics.Designer.cs">
+      <DependentUpon>EnergyStatistics.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboards\CustomerSupport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dashboards\CustomerSupport.Designer.cs">
+      <DependentUpon>CustomerSupport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboards\HumanResources.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dashboards\HumanResources.Designer.cs">
+      <DependentUpon>HumanResources.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboards\ProductDetails.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dashboards\ProductDetails.Designer.cs">
+      <DependentUpon>ProductDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboards\RevenueAnalysis.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dashboards\RevenueAnalysis.Designer.cs">
+      <DependentUpon>RevenueAnalysis.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboards\SalesDetails.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dashboards\SalesDetails.Designer.cs">
+      <DependentUpon>SalesDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboards\SalesOverview.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dashboards\SalesOverview.Designer.cs">
+      <DependentUpon>SalesOverview.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboards\SalesPerformance.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dashboards\SalesPerformance.Designer.cs">
+      <DependentUpon>SalesPerformance.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboards\RevenueByIndustry.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dashboards\RevenueByIndustry.Designer.cs">
+      <DependentUpon>RevenueByIndustry.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboards\WebsiteStatistics.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Dashboards\WebsiteStatistics.designer.cs">
+      <DependentUpon>WebsiteStatistics.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Data\EnergyConsumption.cs" />
+    <Compile Include="Data\EnergyStatictics.cs" />
+    <Compile Include="Data\RevenueByIndustry.cs" />
+    <Compile Include="Data\SalesDataGenerator.cs" />
+    <Compile Include="Data\SalesDetails.cs" />
+    <Compile Include="Data\CustomerSupport.cs" />
+    <Compile Include="Data\DataHelpers.cs" />
+    <Compile Include="Data\DataLoader.cs" />
+    <Compile Include="Data\HumanResources.cs" />
+    <Compile Include="Data\RevenueAnalysis.cs" />
+    <Compile Include="Data\SalesOverview.cs" />
+    <Compile Include="Data\SalesPerformance.cs" />
+    <Compile Include="Data\WebsiteStatistics.cs" />
+    <Compile Include="DemoCenter\Helpers.cs" />
+    <Compile Include="DemosRegistration.cs" />
+    <Compile Include="ExtensionModules\CustomerSupportExtensionModules.cs" />
+    <Compile Include="ExtensionModules\CustomItems\SankeyChart\SankeyItemControlProvider.cs" />
+    <Compile Include="ExtensionModules\CustomItems\SankeyChart\SankeyItemMetadata.cs" />
+    <Compile Include="ExtensionModules\CustomItems\SankeyChart\SankeyItemExtensionModule.cs" />
+    <Compile Include="ExtensionModules\CustomItems\SunburstChart\SunburstItemControlProvider.cs" />
+    <Compile Include="ExtensionModules\CustomItems\SunburstChart\SunburstItemExtensionModule.cs" />
+    <Compile Include="ExtensionModules\CustomItems\SunburstChart\SunburstItemMetadata.cs" />
+    <Compile Include="ExtensionModules\CustomItems\WaypointMap\WaypointMapItemExtensionModule.cs" />
+    <Compile Include="ExtensionModules\CustomItems\WaypointMap\WaypointMapItemControlProvider.cs" />
+    <Compile Include="ExtensionModules\CustomItems\WaypointMap\WaypointMapItemMetadata.cs" />
+    <Compile Include="Forms\SalesDetailsPopupForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\SalesDetailsPopupForm.Designer.cs">
+      <DependentUpon>SalesDetailsPopupForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmMain.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\About.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\About.Designer.cs">
+      <DependentUpon>About.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\DataFederation.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\DataFederation.Designer.cs">
+      <DependentUpon>DataFederation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\CustomItems.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\CustomItems.Designer.cs">
+      <DependentUpon>CustomItems.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\YTDPerformance.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\YTDPerformance.Designer.cs">
+      <DependentUpon>YTDPerformance.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\DateFilter.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\DateFilter.Designer.cs">
+      <DependentUpon>DateFilter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\EUTradeOverview.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\EUTradeOverview.Designer.cs">
+      <DependentUpon>EUTradeOverview.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\ChampionsLeagueStatistics.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\ChampionsLeagueStatistics.Designer.cs">
+      <DependentUpon>ChampionsLeagueStatistics.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\EnergyConsumption.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\EnergyConsumption.Designer.cs">
+      <DependentUpon>EnergyConsumption.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\EnergyStatistics.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\EnergyStatistics.Designer.cs">
+      <DependentUpon>EnergyStatistics.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\ProductDetails.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\ProductDetails.Designer.cs">
+      <DependentUpon>ProductDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\SalesDetails.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\SalesDetails.Designer.cs">
+      <DependentUpon>SalesDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\CustomerSupport.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\CustomerSupport.Designer.cs">
+      <DependentUpon>CustomerSupport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\DashboardTutorialControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\DashboardTutorialControl.Designer.cs">
+      <DependentUpon>DashboardTutorialControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\HumanResources.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\HumanResources.Designer.cs">
+      <DependentUpon>HumanResources.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\RevenueAnalysis.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\RevenueAnalysis.Designer.cs">
+      <DependentUpon>RevenueAnalysis.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\Financial.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\Financial.Designer.cs">
+      <DependentUpon>Financial.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\WindowCalculations.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\WindowCalculations.Designer.cs">
+      <DependentUpon>WindowCalculations.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\SalesOverview.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\SalesOverview.Designer.cs">
+      <DependentUpon>SalesOverview.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\SalesPerformance.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\SalesPerformance.Designer.cs">
+      <DependentUpon>SalesPerformance.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\RevenueByIndustry.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\RevenueByIndustry.Designer.cs">
+      <DependentUpon>RevenueByIndustry.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\WebsiteStatistics.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\WebsiteStatistics.designer.cs">
+      <DependentUpon>WebsiteStatistics.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="DashboardDesignerForm.resx">
+      <DependentUpon>DashboardDesignerForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\CustomItems.xml">
+      <LogicalName>DashboardMainDemo.Dashboards.CustomItems.xml</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\DataFederation.resx">
+      <DependentUpon>DataFederation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\YTDPerformance.resx">
+      <DependentUpon>YTDPerformance.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\DateFilter.resx">
+      <DependentUpon>DateFilter.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\EUTradeOverview.resx">
+      <DependentUpon>EUTradeOverview.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\ChampionsLeagueStatistics.resx">
+      <DependentUpon>ChampionsLeagueStatistics.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\EnergyConsumption.resx">
+      <DependentUpon>EnergyConsumption.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\EnergyStatistics.resx">
+      <DependentUpon>EnergyStatistics.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\CustomerSupport.resx">
+      <DependentUpon>CustomerSupport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\Financial.resx">
+      <DependentUpon>Financial.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\HumanResources.resx">
+      <DependentUpon>HumanResources.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\ProductDetails.resx">
+      <DependentUpon>ProductDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\RevenueAnalysis.resx">
+      <DependentUpon>RevenueAnalysis.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\SalesDetails.resx">
+      <DependentUpon>SalesDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\WindowCalculations.resx">
+      <DependentUpon>WindowCalculations.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\SalesOverview.resx">
+      <DependentUpon>SalesOverview.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\SalesPerformance.resx">
+      <DependentUpon>SalesPerformance.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\RevenueByIndustry.resx">
+      <DependentUpon>RevenueByIndustry.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dashboards\WebsiteStatistics.resx">
+      <DependentUpon>WebsiteStatistics.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\SalesDetailsPopupForm.resx">
+      <DependentUpon>SalesDetailsPopupForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Modules\DashboardTutorialControl.resx">
+      <DependentUpon>DashboardTutorialControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <None Include="App.config" />
+    <None Include="Data\ChampionsLeagueStatistics.dat">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Data\EUTradeOverview.dat">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Data\Financial.xlsx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Data\ProductDetails.dat">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Data\SalesOverviewSensitiveData.xlsx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Modules\About.resx">
+      <DependentUpon>About.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Images\Logo-Light.png" />
+    <EmbeddedResource Include="Images\Logo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="AppIcon.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Images\EditDashboard.svg">
+      <LogicalName>DashboardMainDemo.Images.EditDashboard.svg</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Images\AzureMapLogo.png">
+      <LogicalName>DashboardMainDemo.Images.AzureMapLogo.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Images\SankeyCustomItem.svg">
+      <LogicalName>DashboardMainDemo.Images.SankeyCustomItem.svg</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Images\WaypointCustomItem.svg">
+      <LogicalName>DashboardMainDemo.Images.WaypointCustomItem.svg</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Images\SunburstCustomItem.svg">
+      <LogicalName>DashboardMainDemo.Images.SunburstCustomItem.svg</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Images\USA.svg">
+      <LogicalName>DashboardMainDemo.Images.USA.svg</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Images\LineType.svg">
+      <LogicalName>DashboardMainDemo.Images.LineType.svg</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    
+  </ItemGroup>
+  <PropertyGroup>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GenerateRuntimeConfigDevFile>true</GenerateRuntimeConfigDevFile>
+  </PropertyGroup>
+  <ItemGroup>
+    
+    <PackageReference Include="System.Data.SqlClient" />
+  </ItemGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

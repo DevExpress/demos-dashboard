@@ -1,0 +1,210 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Dashboard CurrencyCulture="en-US">
+  <Title Text="Website Statistics" Alignment="Left"/>
+  <DataSources>
+    <ExtractFileDataSource ComponentName="dashboardExtractDataSource1" Name="Extract Data Source 1">
+      <CalculatedFields>
+        <CalculatedField Name="BrowserName" Expression="[Browser] + ' ' + [BrowserDetails]" DataType="Auto" />
+      </CalculatedFields>
+      <FileName>WebsiteStatistics.dat</FileName>
+      <Parameters />
+      <SavedSchema>
+        <Column>
+          <Name>Browser</Name>
+          <Type>System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</Type>
+        </Column>
+        <Column>
+          <Name>BrowserDetails</Name>
+          <Type>System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</Type>
+        </Column>
+        <Column>
+          <Name>TrafficSource</Name>
+          <Type>System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</Type>
+        </Column>
+        <Column>
+          <Name>TrafficSourceDetails</Name>
+          <Type>System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</Type>
+        </Column>
+        <Column>
+          <Name>Date</Name>
+          <Type>System.DateTime, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</Type>
+        </Column>
+        <Column>
+          <Name>Count</Name>
+          <Type>System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</Type>
+        </Column>
+      </SavedSchema>
+    </ExtractFileDataSource>
+  </DataSources>
+  <Items>
+    <Chart ComponentName="trafficSourceChart" Name="Visitors" Group="trafficSourceGroup" DataSource="dashboardExtractDataSource1">
+      <DataItems>
+        <Dimension DataMember="TrafficSource" DefaultId="DataItem1" />
+        <Dimension DataMember="Date" DateTimeGroupInterval="MonthYear" DefaultId="DataItem0" />
+        <Measure DataMember="Count" Name="Users Count" DefaultId="DataItem2" />
+      </DataItems>
+      <SeriesDimensions>
+        <SeriesDimension DefaultId="DataItem1" />
+      </SeriesDimensions>
+      <Arguments>
+        <Argument DefaultId="DataItem0" />
+      </Arguments>
+      <Panes>
+        <Pane Name="Pane 1">
+          <AxisY TitleVisible="false" />
+          <Series>
+            <Simple SeriesType="StackedSplineArea">
+              <Value DefaultId="DataItem2" />
+            </Simple>
+          </Series>
+        </Pane>
+      </Panes>
+    </Chart>
+    <TreeView ComponentName="trafficSourceFilter" Name="Traffic Source" Group="trafficSourceGroup" DataSource="dashboardExtractDataSource1" EnableSearch="false" AutoExpand="true">
+      <DataItems>
+        <Dimension DataMember="TrafficSource" DefaultId="DataItem0" />
+        <Dimension DataMember="TrafficSourceDetails" DefaultId="DataItem1" />
+      </DataItems>
+      <FilterDimensions>
+        <Dimension DefaultId="DataItem0" />
+        <Dimension DefaultId="DataItem1" />
+      </FilterDimensions>
+    </TreeView>
+    <TreeView ComponentName="browsersFilter" Name="Browser" Group="browsersGroup" DataSource="dashboardExtractDataSource1" EnableSearch="false">
+      <DataItems>
+        <Dimension DataMember="Browser" DefaultId="DataItem0" />
+      </DataItems>
+      <FilterDimensions>
+        <Dimension DefaultId="DataItem0" />
+      </FilterDimensions>
+    </TreeView>
+    <Chart ComponentName="browsersChart" Name="Browser Usage" Group="browsersGroup" DataSource="dashboardExtractDataSource1" Rotated="true">
+      <DataItems>
+        <Measure DataMember="Count" Name="Users Count" DefaultId="DataItem2" />
+        <Dimension DataMember="BrowserName" SortOrder="Descending" ColoringMode="Hue" DefaultId="DataItem0" />
+      </DataItems>
+      <Arguments>
+        <Argument DefaultId="DataItem0" />
+      </Arguments>
+      <Panes>
+        <Pane Name="Pane 1">
+          <AxisY TitleVisible="false" />
+          <Series>
+            <Simple>
+              <Value DefaultId="DataItem2" />
+            </Simple>
+          </Series>
+        </Pane>
+      </Panes>
+      <ChartLegend Visible="false" />
+    </Chart>
+  </Items>
+  <Groups>
+    <Group ComponentName="browsersGroup" Name="Browser statistics" ShowCaption="false" />
+    <Group ComponentName="trafficSourceGroup" Name=" Traffic Sources Overview" ShowCaption="false">
+      <InteractivityOptions IgnoreMasterFilters="false" />
+    </Group>
+  </Groups>
+  <ColorScheme>
+    <Entry DataSource="siteVisitosDataSource" Color="-6987919">
+      <DimensionKeys>
+        <DimensionKey>
+          <Definition DataMember="BrowserName" />
+          <Value Type="System.String" Value="Chrome Latest" />
+        </DimensionKey>
+      </DimensionKeys>
+    </Entry>
+    <Entry DataSource="siteVisitosDataSource" Color="-6987919">
+      <DimensionKeys>
+        <DimensionKey>
+          <Definition DataMember="BrowserName" />
+          <Value Type="System.String" Value="Chrome Others" />
+        </DimensionKey>
+      </DimensionKeys>
+    </Entry>
+    <Entry DataSource="siteVisitosDataSource" Color="-8022426">
+      <DimensionKeys>
+        <DimensionKey>
+          <Definition DataMember="BrowserName" />
+          <Value Type="System.String" Value="Firefox Latest" />
+        </DimensionKey>
+      </DimensionKeys>
+    </Entry>
+    <Entry DataSource="siteVisitosDataSource" Color="-8022426">
+      <DimensionKeys>
+        <DimensionKey>
+          <Definition DataMember="BrowserName" />
+          <Value Type="System.String" Value="Firefox Others" />
+        </DimensionKey>
+      </DimensionKeys>
+    </Entry>
+    <Entry DataSource="siteVisitosDataSource" Color="-8492916">
+      <DimensionKeys>
+        <DimensionKey>
+          <Definition DataMember="BrowserName" />
+          <Value Type="System.String" Value="IE 11" />
+        </DimensionKey>
+      </DimensionKeys>
+    </Entry>
+    <Entry DataSource="siteVisitosDataSource" Color="-8492916">
+      <DimensionKeys>
+        <DimensionKey>
+          <Definition DataMember="BrowserName" />
+          <Value Type="System.String" Value="IE 8" />
+        </DimensionKey>
+      </DimensionKeys>
+    </Entry>
+    <Entry DataSource="siteVisitosDataSource" Color="-8492916">
+      <DimensionKeys>
+        <DimensionKey>
+          <Definition DataMember="BrowserName" />
+          <Value Type="System.String" Value="IE 9" />
+        </DimensionKey>
+      </DimensionKeys>
+    </Entry>
+    <Entry DataSource="siteVisitosDataSource" Color="-8492916">
+      <DimensionKeys>
+        <DimensionKey>
+          <Definition DataMember="BrowserName" />
+          <Value Type="System.String" Value="IE Others" />
+        </DimensionKey>
+      </DimensionKeys>
+    </Entry>
+    <Entry DataSource="siteVisitosDataSource" Color="-10523243">
+      <DimensionKeys>
+        <DimensionKey>
+          <Definition DataMember="BrowserName" />
+          <Value Type="System.String" Value="Opera O Mini" />
+        </DimensionKey>
+      </DimensionKeys>
+    </Entry>
+    <Entry DataSource="siteVisitosDataSource" Color="-10523243">
+      <DimensionKeys>
+        <DimensionKey>
+          <Definition DataMember="BrowserName" />
+          <Value Type="System.String" Value="Opera Others" />
+        </DimensionKey>
+      </DimensionKeys>
+    </Entry>
+    <Entry DataSource="siteVisitosDataSource" Color="-5482852">
+      <DimensionKeys>
+        <DimensionKey>
+          <Definition DataMember="BrowserName" />
+          <Value Type="System.String" Value="Safari Others" />
+        </DimensionKey>
+      </DimensionKeys>
+    </Entry>
+  </ColorScheme>
+  <LayoutTree>
+    <LayoutGroup Orientation="Vertical">
+      <LayoutGroup DashboardItem="trafficSourceGroup" Weight="46.990291262135919">
+        <LayoutItem DashboardItem="trafficSourceFilter" Weight="18.97018970189702" />
+        <LayoutItem DashboardItem="trafficSourceChart" Weight="81.029810298102987" />
+      </LayoutGroup>
+      <LayoutGroup DashboardItem="browsersGroup" Weight="53.027522935779814">
+        <LayoutItem DashboardItem="browsersFilter" Weight="18.97018970189702" />
+        <LayoutItem DashboardItem="browsersChart" Weight="81.029810298102987" />
+      </LayoutGroup>
+    </LayoutGroup>
+  </LayoutTree>
+</Dashboard>
