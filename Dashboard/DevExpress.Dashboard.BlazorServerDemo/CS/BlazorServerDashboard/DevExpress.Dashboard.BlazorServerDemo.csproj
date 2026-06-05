@@ -7,9 +7,9 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.Sqlite" />
     <PackageReference Include="System.Drawing.Common" />
-    <PackageReference Include="DevExpress.AspNetCore.Dashboard" VersionOverride="26.1.2-beta-26148" />
-    <PackageReference Include="DevExpress.Blazor.Dashboard" VersionOverride="26.1.2-beta-26148" />
-    <PackageReference Include="DevExpress.Drawing.Skia" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.AspNetCore.Dashboard" VersionOverride="26.1.2-beta-26156" />
+    <PackageReference Include="DevExpress.Blazor.Dashboard" VersionOverride="26.1.2-beta-26156" />
+    <PackageReference Include="DevExpress.Drawing.Skia" VersionOverride="26.1.2-beta-26156" />
   </ItemGroup>
   <ItemGroup>
     <Compile Remove="**" />

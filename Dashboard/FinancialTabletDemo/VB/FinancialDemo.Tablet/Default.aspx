@@ -18,7 +18,7 @@ DevExpress ASP.NET Control - Touch Demo - Mobile browsers support
     </div>
 </asp:Content>
 <asp:Content ID="Links" ContentPlaceHolderID="LinksPlaceHolder" Runat="Server">
-    <a class="L1" href="http://go.devexpress.com/DevExpressDownload_UniversalTrial.aspx">
+    <a class="L1" href="https://go.devexpress.com/DevExpressDownload_UniversalTrial.aspx">
         <span class="Head">DOWNLOAD THE FREE TRIAL</span>
         <span class="Body">The DevExpress Universal Trial includes 30 days of free technical support. The DevExpress team is here to help you hit the ground running so you can master our award-winning product in the shortest possible time.</span>
     </a>
