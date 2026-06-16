@@ -1,8 +1,8 @@
 # DevExpress BI Dashboard Demos
 
-[DevExpress Dashboard](https://www.devexpress.com/products/net/dashboard/) allows you and your end users to create interactive, data-driven dashboards and embed them into the following platforms/frameworks: WinForms, WPF, Blazor (Server, WebAssembly), ASP.NET (Web Forms, MVC) and ASP.NET Core (Razor Pages, MVC), jQuery, Angular, React, and Vue. Our Dashboard ships with a Dashboard Designer, Dashboard Viewer, and 15+ data visualization widgets — charts, grids, pivots, gauges, maps, and more — with no royalties required.
+[DevExpress Dashboard](https://www.devexpress.com/products/net/dashboard/) allows you and your end users to create interactive, data-driven dashboards and embed them into the following platforms/frameworks with absolute ease: WinForms, WPF, Blazor (Server, WebAssembly), ASP.NET (Web Forms, MVC) and ASP.NET Core (Razor Pages, MVC), jQuery, Angular, React, and Vue. Our Dashboard ships with a Dashboard Designer, Dashboard Viewer, and 15+ data visualization widgets — charts, grids, pivots, gauges, maps, and more — with no royalties required.
 
-Visit our website to learn more about product features, capabilities, and pricing options. To try DevExpress controls and libraries in your projects, download our fully-functional trial version today: [Free 30-day Trial Version](https://go.devexpress.com/devexpressdownload_universaltrial.aspx).
+Visit our website to learn more about product features, capabilities, and pricing options. To evaluate DevExpress controls and libraries in your projects, download our fully-functional trial version today: [Free 30-day Trial Version](https://go.devexpress.com/devexpressdownload_universaltrial.aspx).
 
 ## What's Inside
 
@@ -16,7 +16,10 @@ Interactive demos with source code that illustrate DevExpress Dashboard features
 
 Refer to the following DevExpress help topic for information on system requirements (v26.1): [System Requirements](https://docs.devexpress.com/Dashboard/).
 
-Demo projects targeting .NET Framework 4.6.2+ require the use of the DevExpress Unified Installer on your local machine.
+Demo projects targeting .NET Framework 4.6.2+ require installation via the DevExpress Unified Installer on a local machine.
+
+> Note: AI services used for this demo have been rate limited. As such, you may experience performance-related delays when exploring the capabilities of DevExpress AI-powered Extensions.
+> When connected to your own AI model/service without rate limits, DevExpress AI-powered Extensions will perform seamlessly, without artificial delays.
 
 ## Run Demos Locally
 
@@ -154,7 +157,6 @@ Demo projects targeting .NET Framework 4.6.2+ require the use of the DevExpress 
     For the tablet-optimized financial showcase, open one of the following solutions instead:
 
     * [Dashboard/FinancialTabletDemo/CS/FinancialTabletDemo.sln](https://github.com/DevExpress/demos-dashboard/tree/main/Dashboard/FinancialTabletDemo/CS)
-
     * [Dashboard/FinancialTabletDemo/VB/FinancialTabletDemo.sln](https://github.com/DevExpress/demos-dashboard/tree/main/Dashboard/FinancialTabletDemo/VB)
 
 3. Run the application in a [supported browser](https://docs.devexpress.com/AspNet/404392/supported-browsers).
