@@ -143,12 +143,10 @@ function onDashboardTitleToolbarUpdated(args) {
     if(dxDemo.Sidebar && DevExpress.devices.real().phone) {
         args.options.actionItems.unshift(dxDemo.Sidebar.getToolbarItem(args.component));
     }
-    const selectedItem = dxDemo.colorSchemaList.reduce((acc, val) => {
-        if(acc)
-            return acc;
-        const item = val.items.filter(item => item.data === dxDemo.State.getColorSchema());
-        return item.length ? item : null;
-    }, null);
+    const currentSchema = dxDemo.State.getColorSchema();
+    const selectedItem = dxDemo.colorSchemaList
+        .flatMap(group => group.items)
+        .find(item => item.data === currentSchema);
     args.options.actionItems.unshift({
         type: "menu",
         icon: "colorSchemeIcon",
@@ -156,7 +154,7 @@ function onDashboardTitleToolbarUpdated(args) {
         menu: {
             items: dxDemo.colorSchemaList,
             type: 'list',
-            selectedItem: selectedItem,
+            selectedItems: selectedItem ? [selectedItem] : [],
             selectionMode: 'single',
             grouped: true,
             itemClick: args => {

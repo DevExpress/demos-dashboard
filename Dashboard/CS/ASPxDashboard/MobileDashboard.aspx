@@ -1,5 +1,5 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" Inherits="ASPxDashboardDemo.MobileDashboard" MasterPageFile="~/Layout.master" Codebehind="MobileDashboard.aspx.cs" %>
-<%@ Register Assembly="DevExpress.Dashboard.v26.1.Web.WebForms, Version=26.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" Namespace="DevExpress.DashboardWeb" TagPrefix="dx" %>
+<%@ Register Assembly="DevExpress.Dashboard.v26.1.Web.WebForms, Version=26.1.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" Namespace="DevExpress.DashboardWeb" TagPrefix="dx" %>
 <asp:Content ContentPlaceHolderID="LayoutContentPlaceHolder" runat="server">
      <script>
         function getDashboardControl() {
