@@ -9,8 +9,8 @@
     <PackageReference Include="Microsoft.Data.Sqlite" />
     <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" />
     <PackageReference Include="System.Drawing.Common" />
-    <PackageReference Include="DevExpress.AspNetCore.Dashboard" VersionOverride="26.1.4" />
-    <PackageReference Include="DevExpress.Drawing.Skia" VersionOverride="26.1.4" />
+    <PackageReference Include="DevExpress.AspNetCore.Dashboard" VersionOverride="26.1.5" />
+    <PackageReference Include="DevExpress.Drawing.Skia" VersionOverride="26.1.5" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Client\DevExpress.Dashboard.BlazorWasmDemo.Client.csproj" />
