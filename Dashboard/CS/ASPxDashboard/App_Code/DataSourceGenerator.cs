@@ -17,7 +17,7 @@ public static class DataSourceGenerator {
                 .SelectColumns("QuantityPerUnit", "UnitsInStock", "UnitsOnOrder", "ReorderLevel",
     "Discontinued", "ProductName")
                 .SelectColumn("UnitPrice","Products_UnitPrice")
-            .Join("OrderDetails", "ProductName")
+            .Join("OrderDetailsExtended", "ProductName")
                 .SelectColumns("Quantity", "UnitPrice", "Discount")
             .Join("Orders", "OrderID")
                 .SelectColumns("OrderDate", "RequiredDate", "ShippedDate", 

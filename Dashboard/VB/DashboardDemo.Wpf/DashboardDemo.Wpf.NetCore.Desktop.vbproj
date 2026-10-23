@@ -56,10 +56,10 @@
     <Resource Include="Data\DataFederation.xml" />
     <Resource Include="Data\DateFilterDemo.xml" />
     <Resource Include="Data\YTDPerformance.xml" />
-    <PackageReference Include="DevExpress.Wpf.Dashboard" VersionOverride="26.1.5" />
-    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.1.5" />
-    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.1.5" />
-    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.1.5" />
+    <PackageReference Include="DevExpress.Wpf.Dashboard" VersionOverride="26.1.6" />
+    <PackageReference Include="DevExpress.Wpf.Demos" VersionOverride="26.1.6" />
+    <PackageReference Include="DevExpress.Wpf.Themes.All" VersionOverride="26.1.6" />
+    <PackageReference Include="DevExpress.Wpf.ThemesLW" VersionOverride="26.1.6" />
     
     
     

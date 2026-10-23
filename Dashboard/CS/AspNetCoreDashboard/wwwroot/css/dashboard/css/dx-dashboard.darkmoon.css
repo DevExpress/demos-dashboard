@@ -1,7 +1,7 @@
 ﻿/**
 * DevExpress Dashboard (css\dx-dashboard.darkmoon.css)
-* Version:  26.1.5
-* Build date: Sep 14, 2026
+* Version:  26.1.6
+* Build date: Oct 17, 2026
 * Copyright (c) 2012 - 2026 Developer Express Inc. ALL RIGHTS RESERVED
 * License: https://www.devexpress.com/Support/EULAs/universal.xml
 */
@@ -4662,13 +4662,13 @@ dx-dashboard-data-item-link:hover .dx-dashboard-data-item-remove-action-embeded 
   content: none;
 }
 .dx-dashboard-hierarchical-group dx-dashboard-data-item-link .dx-button-mode-contained.dx-buttongroup-item.dx-state-focused::after {
-  border-color: rgb(11.7934782609, 14.4891304348, 19.2065217391) transparent;
+  border-color: rgb(4.6248934356%, 5.6820119352%, 7.5319693095%) transparent;
 }
 .dx-dashboard-hierarchical-group dx-dashboard-data-item-link .dx-button-mode-contained.dx-buttongroup-item.dx-item-selected::after {
-  border-color: rgb(31.1956521739, 38.3260869565, 50.8043478261) transparent;
+  border-color: rgb(12.2335890878%, 15.0298380222%, 19.9232736573%) transparent;
 }
 .dx-dashboard-hierarchical-group dx-dashboard-data-item-link .dx-button-mode-contained.dx-buttongroup-item.dx-state-hover::after {
-  border-color: rgb(50.597826087, 62.1630434783, 82.402173913) transparent;
+  border-color: rgb(19.84228474%, 24.3776641091%, 32.3145780051%) transparent;
 }
 .dx-dashboard-hierarchical-group dx-dashboard-data-item-link .dx-button-mode-contained.dx-buttongroup-item::before {
   content: "";

@@ -182,7 +182,7 @@ let OnlineMapCustomItem = (function () {
                     index++;
                 });
             }
-            const azureApiKey = 'A8mO4kEcJAdPGJoISjgmCMNufoECQEZLWr83lDttXSQXzeK7L793JQQJ99BEACYeBjFllM6LAAAgAZMP1bAn';
+            const azureApiKey = '';
             let autoAdjust = markers.length > 0 || routes.length > 0,
             options = {
                 provider: this.getPropertyValue('Provider').toLowerCase(),

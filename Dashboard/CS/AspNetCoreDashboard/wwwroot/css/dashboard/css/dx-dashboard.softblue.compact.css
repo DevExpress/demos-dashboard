@@ -1,7 +1,7 @@
 ﻿/**
 * DevExpress Dashboard (css\dx-dashboard.softblue.compact.css)
-* Version:  26.1.5
-* Build date: Sep 14, 2026
+* Version:  26.1.6
+* Build date: Oct 17, 2026
 * Copyright (c) 2012 - 2026 Developer Express Inc. ALL RIGHTS RESERVED
 * License: https://www.devexpress.com/Support/EULAs/universal.xml
 */
@@ -4662,13 +4662,13 @@ dx-dashboard-data-item-link:hover .dx-dashboard-data-item-remove-action-embeded 
   content: none;
 }
 .dx-dashboard-hierarchical-group dx-dashboard-data-item-link .dx-button-mode-contained.dx-buttongroup-item.dx-state-focused::after {
-  border-color: rgb(178.5, 178.5, 178.5) transparent;
+  border-color: rgb(70%, 70%, 70%) transparent;
 }
 .dx-dashboard-hierarchical-group dx-dashboard-data-item-link .dx-button-mode-contained.dx-buttongroup-item.dx-item-selected::after {
   border-color: #cccccc transparent;
 }
 .dx-dashboard-hierarchical-group dx-dashboard-data-item-link .dx-button-mode-contained.dx-buttongroup-item.dx-state-hover::after {
-  border-color: rgb(229.5, 229.5, 229.5) transparent;
+  border-color: rgb(90%, 90%, 90%) transparent;
 }
 .dx-dashboard-hierarchical-group dx-dashboard-data-item-link .dx-button-mode-contained.dx-buttongroup-item::before {
   content: "";
