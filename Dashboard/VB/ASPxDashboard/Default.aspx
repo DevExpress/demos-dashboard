@@ -1,5 +1,5 @@
 ﻿<%@ Page MasterPageFile="~/DemoLayout.master" Language="vb" AutoEventWireup="true" Inherits="ASPxDashboardDemo._Default" Codebehind="Default.aspx.vb" %>
-<%@ Register Assembly="DevExpress.Dashboard.v26.1.Web.WebForms, Version=26.1.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" Namespace="DevExpress.DashboardWeb" TagPrefix="dx" %>
+<%@ Register Assembly="DevExpress.Dashboard.v26.1.Web.WebForms, Version=26.1.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" Namespace="DevExpress.DashboardWeb" TagPrefix="dx" %>
 <asp:Content ContentPlaceHolderID="DemoLayoutContentPlaceHolder" runat="server">
     <script>
         function getDashboardControl() {

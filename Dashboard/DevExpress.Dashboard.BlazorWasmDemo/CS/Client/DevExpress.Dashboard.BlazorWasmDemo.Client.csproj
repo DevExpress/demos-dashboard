@@ -7,7 +7,7 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" PrivateAssets="all" />
-    <PackageReference Include="DevExpress.Blazor.Dashboard" VersionOverride="26.1.6" />
+    <PackageReference Include="DevExpress.Blazor.Dashboard" VersionOverride="26.1.7" />
     <PackageReference Include="System.Net.Http.Json" />
   </ItemGroup>
   <ItemGroup>

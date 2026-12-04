@@ -3,6 +3,8 @@ using System.ComponentModel;
 using System.Globalization;
 using System.IO;
 using System.Xml.Linq;
+using DevExpress.Data.Utils;
+using DevExpress.Utils;
 
 namespace WinFormsDesigner {
     public static class PropertiesConfigurator {
@@ -21,7 +23,7 @@ namespace WinFormsDesigner {
 
         static PropertiesConfigurator() {
             try {
-                filePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), folderName, fileName);
+                filePath = Path.Combine(SafeEnvironment.LocalApplicationData, folderName, fileName);
             } catch {
                 filePath = null;
             }
@@ -43,7 +45,7 @@ namespace WinFormsDesigner {
             if(!File.Exists(filePath))
                 return;
             using(Stream stream = new FileStream(filePath, FileMode.Open, FileAccess.Read)) {
-                XElement rootElement = XDocument.Load(stream).Root;
+                XElement rootElement = SafeXml.CreateXDocument(stream).Root;
                 XAttribute attribute = rootElement.Attribute(propertyName);
                 string propertyAttr = attribute == null ? null : attribute.Value;
                 NeverShowDemoDetailsDialog = string.IsNullOrEmpty(propertyAttr) ? true : FromString<bool>(propertyAttr);

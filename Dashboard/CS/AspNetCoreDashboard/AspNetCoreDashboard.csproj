@@ -36,8 +36,8 @@
     <Content Include="Views\**\*.cshtml" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="DevExpress.AspNetCore.Dashboard" VersionOverride="26.1.6" />
-    <PackageReference Include="DevExpress.Drawing.Skia" VersionOverride="26.1.6" />
+    <PackageReference Include="DevExpress.AspNetCore.Dashboard" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.Drawing.Skia" VersionOverride="26.1.7" />
     <PackageReference Include="Microsoft.Data.Sqlite" />
     <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" />
     <PackageReference Include="System.Drawing.Common" />

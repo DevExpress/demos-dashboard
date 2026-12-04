@@ -1,8 +1,9 @@
-Imports System
 Imports System.ComponentModel
 Imports System.Globalization
 Imports System.IO
 Imports System.Xml.Linq
+Imports DevExpress.Data.Utils
+Imports DevExpress.Utils
 
 Namespace WinFormsDesigner
 
@@ -34,7 +35,7 @@ Namespace WinFormsDesigner
 
         Sub New()
             Try
-                filePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), folderName, fileName)
+                filePath = Path.Combine(SafeEnvironment.LocalApplicationData, folderName, fileName)
             Catch
                 filePath = Nothing
             End Try
@@ -55,7 +56,7 @@ Namespace WinFormsDesigner
         Public Sub Load()
             If Not File.Exists(filePath) Then Return
             Using stream As Stream = New FileStream(filePath, FileMode.Open, FileAccess.Read)
-                Dim rootElement As XElement = XDocument.Load(stream).Root
+                Dim rootElement As XElement = SafeXml.CreateXDocument(stream).Root
                 Dim attribute As XAttribute = rootElement.Attribute(propertyName)
                 Dim propertyAttr As String = If(attribute Is Nothing, Nothing, attribute.Value)
                 NeverShowDemoDetailsDialog = If(String.IsNullOrEmpty(propertyAttr), True, FromString(Of Boolean)(propertyAttr))
