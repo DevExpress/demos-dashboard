@@ -1,15 +1,13 @@
 Imports DashboardMainDemo
 
 Namespace DashboardDemo
-
     Public Partial Class SalesPerformanceModule
         Inherits DashboardDemoModule
-
         Public Sub New()
             InitializeComponent()
         End Sub
 
-        Private Sub DashboardControl_DataLoading(ByVal sender As Object, ByVal e As DevExpress.DashboardCommon.DataLoadingEventArgs)
+        Private Sub DashboardControl_DataLoading(sender As Object, e As DevExpress.DashboardCommon.DataLoadingEventArgs)
             Dim dataGenerator As SalesPerformanceDataGenerator = New SalesPerformanceDataGenerator(LoadData("DashboardSales"))
             dataGenerator.Generate()
             If Equals(e.DataSourceComponentName, "dsMonthlySales") Then

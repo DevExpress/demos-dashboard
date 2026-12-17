@@ -5,75 +5,75 @@ namespace DashboardMainDemo {
     public class CustomItemModulesData {
         const long trillionMultiplier = 1000000000000;
 
-        const double totalExportUSA = 2.377;
-        const double totalExportGermany = 2.004;
-        const double totalExportFrance = 0.969;
-        const double totalExportItaly = 0.6873;
-        const double totalExportUK = 0.9019;
-        const double totalExportCanada = 0.6188;
-        const double totalExportChina = 2.49;
-        const double totalExportAustralia = 0.4046;
-        const double totalExportMexico = 0.49159;
-        const double totalExportJapan = 1.084;
-        const double totalExportBrazil = 0.2914;
+        const decimal totalExportUSA = 2.377m;
+        const decimal totalExportGermany = 2.004m;
+        const decimal totalExportFrance = 0.969m;
+        const decimal totalExportItaly = 0.6873m;
+        const decimal totalExportUK = 0.9019m;
+        const decimal totalExportCanada = 0.6188m;
+        const decimal totalExportChina = 2.49m;
+        const decimal totalExportAustralia = 0.4046m;
+        const decimal totalExportMexico = 0.49159m;
+        const decimal totalExportJapan = 1.084m;
+        const decimal totalExportBrazil = 0.2914m;
 
         public static List<Export> GetExportData() {
             return new List<Export>() {
-                new Export("United States", "Canada", totalExportUSA, 0.17),
-                new Export("United States", "Mexico", totalExportUSA, 0.16),
-                new Export("United States", "China", totalExportUSA, 0.07),
-                new Export("United States", "Japan", totalExportUSA, 0.05),
+                new Export("United States", "Canada", totalExportUSA, 0.17m),
+                new Export("United States", "Mexico", totalExportUSA, 0.16m),
+                new Export("United States", "China", totalExportUSA, 0.07m),
+                new Export("United States", "Japan", totalExportUSA, 0.05m),
 
-                new Export("Germany", "United States", totalExportGermany, 0.09),
-                new Export("Germany", "France", totalExportGermany, 0.08),
-                new Export("Germany", "China", totalExportGermany, 0.07),
-                new Export("Germany", "Netherlands", totalExportGermany, 0.06),
-                new Export("Germany", "United Kingdom", totalExportGermany, 0.06),
-                new Export("Germany", "Italy", totalExportGermany, 0.05),
-                new Export("Germany", "Poland", totalExportGermany, 0.05),
-                new Export("Germany", "Austria", totalExportGermany, 0.05),
+                new Export("Germany", "United States", totalExportGermany, 0.09m),
+                new Export("Germany", "France", totalExportGermany, 0.08m),
+                new Export("Germany", "China", totalExportGermany, 0.07m),
+                new Export("Germany", "Netherlands", totalExportGermany, 0.06m),
+                new Export("Germany", "United Kingdom", totalExportGermany, 0.06m),
+                new Export("Germany", "Italy", totalExportGermany, 0.05m),
+                new Export("Germany", "Poland", totalExportGermany, 0.05m),
+                new Export("Germany", "Austria", totalExportGermany, 0.05m),
 
-                new Export("France", "Germany", totalExportFrance, 0.14),
-                new Export("France", "United States", totalExportFrance, 0.08),
-                new Export("France", "Italy", totalExportFrance, 0.07),
-                new Export("France", "Spain", totalExportFrance, 0.07),
-                new Export("France", "Belgium", totalExportFrance, 0.07),
-                new Export("France", "United Kingdom", totalExportFrance, 0.07),
+                new Export("France", "Germany", totalExportFrance, 0.14m),
+                new Export("France", "United States", totalExportFrance, 0.08m),
+                new Export("France", "Italy", totalExportFrance, 0.07m),
+                new Export("France", "Spain", totalExportFrance, 0.07m),
+                new Export("France", "Belgium", totalExportFrance, 0.07m),
+                new Export("France", "United Kingdom", totalExportFrance, 0.07m),
 
-                new Export("Italy", "Germany", totalExportItaly, 0.12),
-                new Export("Italy", "France", totalExportItaly, 0.11),
-                new Export("Italy", "United States", totalExportItaly, 0.10),
-                new Export("Italy", "United Kingdom", totalExportItaly, 0.05),
-                new Export("Italy", "Spain", totalExportItaly, 0.05),
-                new Export("Italy", "Switzerland", totalExportItaly, 0.05),
+                new Export("Italy", "Germany", totalExportItaly, 0.12m),
+                new Export("Italy", "France", totalExportItaly, 0.11m),
+                new Export("Italy", "United States", totalExportItaly, 0.10m),
+                new Export("Italy", "United Kingdom", totalExportItaly, 0.05m),
+                new Export("Italy", "Spain", totalExportItaly, 0.05m),
+                new Export("Italy", "Switzerland", totalExportItaly, 0.05m),
 
-                new Export("United Kingdom", "United States", totalExportUK, 0.15),
-                new Export("United Kingdom", "Germany", totalExportUK, 0.10),
-                new Export("United Kingdom", "China", totalExportUK, 0.07),
-                new Export("United Kingdom", "Netherlands", totalExportUK, 0.07),
-                new Export("United Kingdom", "France", totalExportUK, 0.07),
-                new Export("United Kingdom", "Ireland", totalExportUK, 0.06),
+                new Export("United Kingdom", "United States", totalExportUK, 0.15m),
+                new Export("United Kingdom", "Germany", totalExportUK, 0.10m),
+                new Export("United Kingdom", "China", totalExportUK, 0.07m),
+                new Export("United Kingdom", "Netherlands", totalExportUK, 0.07m),
+                new Export("United Kingdom", "France", totalExportUK, 0.07m),
+                new Export("United Kingdom", "Ireland", totalExportUK, 0.06m),
 
-                new Export("Canada", "United States", totalExportCanada, 0.73),
+                new Export("Canada", "United States", totalExportCanada, 0.73m),
 
-                new Export("China", "United States", totalExportChina, 0.17),
-                new Export("China", "Hong Kong", totalExportChina, 0.10),
-                new Export("China", "Japan", totalExportChina, 0.06),
+                new Export("China", "United States", totalExportChina, 0.17m),
+                new Export("China", "Hong Kong", totalExportChina, 0.10m),
+                new Export("China", "Japan", totalExportChina, 0.06m),
 
-                new Export("Australia", "China", totalExportAustralia, 0.39),
-                new Export("Australia", "Japan", totalExportAustralia, 0.15),
-                new Export("Australia", "South Korea", totalExportAustralia, 0.07),
-                new Export("Australia", "India", totalExportAustralia, 0.05),
+                new Export("Australia", "China", totalExportAustralia, 0.39m),
+                new Export("Australia", "Japan", totalExportAustralia, 0.15m),
+                new Export("Australia", "South Korea", totalExportAustralia, 0.07m),
+                new Export("Australia", "India", totalExportAustralia, 0.05m),
 
-                new Export("Mexico", "United States", totalExportMexico, 0.75),
+                new Export("Mexico", "United States", totalExportMexico, 0.75m),
 
-                new Export("Japan", "United States", totalExportJapan, 0.19),
-                new Export("Japan", "China", totalExportJapan, 0.18),
-                new Export("Japan", "South Korea", totalExportJapan, 0.06),
-                new Export("Japan", "Taiwan", totalExportJapan, 0.06),
+                new Export("Japan", "United States", totalExportJapan, 0.19m),
+                new Export("Japan", "China", totalExportJapan, 0.18m),
+                new Export("Japan", "South Korea", totalExportJapan, 0.06m),
+                new Export("Japan", "Taiwan", totalExportJapan, 0.06m),
 
-                new Export("Brazil", "China", totalExportBrazil, 0.28),
-                new Export("Brazil", "United States", totalExportBrazil, 0.13),
+                new Export("Brazil", "China", totalExportBrazil, 0.28m),
+                new Export("Brazil", "United States", totalExportBrazil, 0.13m),
             };
         }
         public static List<CountryInformation> GetContinentData() {
@@ -110,10 +110,10 @@ namespace DashboardMainDemo {
             public string Importer { get; set; }
             public decimal Sum { get; set; }
 
-            public Export(string exporter, string importer, double exporterTotalExportValue, double shareOfExports) {
+            public Export(string exporter, string importer, decimal exporterTotalExportValue, decimal shareOfExports) {
                 Exporter = exporter;
                 Importer = importer;
-                Sum = Convert.ToDecimal(exporterTotalExportValue * trillionMultiplier * shareOfExports);
+                Sum = exporterTotalExportValue * trillionMultiplier * shareOfExports;
             }
         }
         public class CountryInformation {

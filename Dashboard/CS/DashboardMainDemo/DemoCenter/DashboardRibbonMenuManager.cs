@@ -1,12 +1,11 @@
 ﻿using DashboardMainDemo.Modules;
 using DevExpress.DXperience.Demos;
-using DevExpress.Utils;
 using DevExpress.XtraBars;
 using DevExpress.XtraBars.Ribbon;
 
 namespace DashboardMainDemo {
     public class DashboardRibbonMenuManager : RibbonMenuManager {
-        const string EditDashboardImageName = "DashboardMainDemo.Images.EditDashboard.svg";
+        const string EditDashboardImageUri = "dashboards/dashboarddesigner";
         const string DashboardPageGroupName = "Dashboard";
         const string EditDashboardButtonName = "Edit";
 
@@ -23,7 +22,7 @@ namespace DashboardMainDemo {
             parentForm.MainPage.Groups.Insert(0, pageGroup);
             BarButtonItem editDashboardBarItem = new BarButtonItem(ribbon.Manager, EditDashboardButtonName);
             editDashboardBarItem.ItemClick += EditDashboardItemClick;
-            editDashboardBarItem.ImageOptions.SvgImage = ResourceImageHelper.CreateSvgImageFromResources(EditDashboardImageName, typeof(frmMain).Assembly);
+            editDashboardBarItem.ImageOptions.ImageUri.Uri = EditDashboardImageUri;
             pageGroup.ItemLinks.Add(editDashboardBarItem);
         }
         void EditDashboardItemClick(object sender, ItemClickEventArgs e) {

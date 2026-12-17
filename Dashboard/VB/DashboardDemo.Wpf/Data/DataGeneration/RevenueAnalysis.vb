@@ -1,109 +1,95 @@
-Imports System
 Imports System.Data
 Imports System.Collections.Generic
 
 Namespace DashboardMainDemo
-
     Public Class RevenueAnalysisDataGenerator
-        Inherits DashboardMainDemo.SalesDataGenerator
-
+        Inherits SalesDataGenerator
         Public Class DataItem
-
             Private uSold As Integer
-
             Private rev As Decimal
-
             Private prod As String
-
             Private cat As String
-
             Private st As String
-
             Private y As Integer
 
             Public Property Year As Integer
                 Get
-                    Return Me.y
+                    Return y
                 End Get
-
-                Set(ByVal value As Integer)
-                    Me.y = value
+                Set(value As Integer)
+                    y = value
                 End Set
             End Property
-
             Public Property State As String
                 Get
-                    Return Me.st
+                    Return st
                 End Get
-
-                Set(ByVal value As String)
-                    Me.st = value
+                Set(value As String)
+                    st = value
                 End Set
             End Property
-
             Public Property Category As String
                 Get
-                    Return Me.cat
+                    Return cat
                 End Get
-
-                Set(ByVal value As String)
-                    Me.cat = value
+                Set(value As String)
+                    cat = value
                 End Set
             End Property
-
             Public Property Product As String
                 Get
-                    Return Me.prod
+                    Return prod
                 End Get
-
-                Set(ByVal value As String)
-                    Me.prod = value
+                Set(value As String)
+                    prod = value
                 End Set
             End Property
-
             Public Property Revenue As Decimal
                 Get
-                    Return Me.rev
+                    Return rev
                 End Get
-
-                Set(ByVal value As Decimal)
-                    Me.rev = value
+                Set(value As Decimal)
+                    rev = value
                 End Set
             End Property
-
             Public Property UnitsSold As Integer
                 Get
-                    Return Me.uSold
+                    Return uSold
                 End Get
-
-                Set(ByVal value As Integer)
-                    Me.uSold = value
+                Set(value As Integer)
+                    uSold = value
                 End Set
             End Property
         End Class
 
         Const YearsCount As Integer = 3
 
-        Private ReadOnly dat As System.Collections.Generic.List(Of DashboardMainDemo.RevenueAnalysisDataGenerator.DataItem) = New System.Collections.Generic.List(Of DashboardMainDemo.RevenueAnalysisDataGenerator.DataItem)()
+        Private ReadOnly dat As List(Of DataItem) = New List(Of DataItem)()
 
-        Public ReadOnly Property Data As IEnumerable(Of DashboardMainDemo.RevenueAnalysisDataGenerator.DataItem)
+        Public ReadOnly Property Data As IEnumerable(Of DataItem)
             Get
-                Return Me.dat
+                Return dat
             End Get
         End Property
 
-        Public Sub New(ByVal dataSet As System.Data.DataSet)
+        Public Sub New(dataSet As DataSet)
             MyBase.New(dataSet)
         End Sub
-
-        Protected Overrides Sub Generate(ByVal context As DashboardMainDemo.SalesDataGenerator.Context)
-            Dim startYear As Integer = System.DateTime.Today.Year - DashboardMainDemo.RevenueAnalysisDataGenerator.YearsCount
-            For i As Integer = 0 To DashboardMainDemo.RevenueAnalysisDataGenerator.YearsCount - 1
-                Dim year As Integer = startYear + i
-                context.UnitsSoldGenerator.[Next]()
-                Dim unitsSold As Integer = context.UnitsSoldGenerator.UnitsSold * 12
-                Dim revenue As Decimal = unitsSold * context.ListPrice
-                Me.dat.Add(New DashboardMainDemo.RevenueAnalysisDataGenerator.DataItem With {.State = context.State, .Category = context.CategoryName, .Product = context.ProductName, .Year = year, .Revenue = revenue, .UnitsSold = unitsSold})
+        Protected Overrides Sub Generate(context As Context)
+            Dim startYear = Date.Today.Year - YearsCount
+            For i = 0 To YearsCount - 1
+                Dim year = startYear + i
+                context.UnitsSoldGenerator.Next()
+                Dim unitsSold = context.UnitsSoldGenerator.UnitsSold * 12
+                Dim revenue = unitsSold * context.ListPrice
+                dat.Add(New DataItem With {
+                    .State = context.State,
+                    .Category = context.CategoryName,
+                    .Product = context.ProductName,
+                    .Year = year,
+                    .Revenue = revenue,
+                    .UnitsSold = unitsSold
+                })
             Next
         End Sub
     End Class

@@ -102,7 +102,15 @@
     </LayoutGroup>
   </LayoutTree>
   <CustomProperties>
-    <Description>["The dashboard displays information about professional football divisions and their results.","The demo demonstrates how to add a custom dashboard item to extend the existing Web Dashboard control functionality. The custom FunnelD3 item uses a third-party library to create a funnel chart. The Online Map displays data over the Azure and Bing maps. Select a country in the Online Map to show information about the corresponding football league in the custom Web Page item.","Note that we do not ship a predefined set of custom items with the DevExpress Dashboard components."]</Description>
-    <Links>[{"href":"https://docs.devexpress.com/Dashboard/400302/web-dashboard/create-dashboards-on-the-web/dashboard-item-settings/custom-item#custom-item-gallery","text":"Custom Items on GitHub"}, {"href":"https://docs.devexpress.com/Dashboard/117543/web-dashboard/concepts-and-terminology/extensions","text":"Extensions"},{"href":"https://docs.devexpress.com/Dashboard/117546/web-dashboard/advanced-customization/create-a-custom-item","text":"Custom Items"}]</Links>
+    <Description>["The dashboard displays information about professional football divisions and associated results.",
+            "This demo extends the Web BI Dashboard with the following custom items:",
+            "- Funnel D3: uses the third-party d3-funnel library to create a funnel chart.",
+            "- Online Map: displays data using OpenStreetMap and Azure Maps providers. Select a country on the map to filter dashboard items.",
+            "- Web Page: displays information about the football league selected in the Online Map.",
+            "To create a custom item, you must define its metadata, implement a viewer that renders the item, and register the item as a Web Dashboard extension.",
+            "You can find items used in this demo in the Custom Item Gallery on GitHub."]</Description>
+    <Links>[{"href":"https://docs.devexpress.com/Dashboard/400302/web-dashboard/create-dashboards-on-the-web/dashboard-item-settings/custom-item#custom-item-gallery","text":"Custom Item Gallery"},
+            {"href":"https://docs.devexpress.com/Dashboard/117543/web-dashboard/concepts-and-terminology/extensions","text":"Extensions"},
+            {"href":"https://docs.devexpress.com/Dashboard/117546/web-dashboard/advanced-customization/create-a-custom-item","text":"Create a Custom Item"}]</Links>
   </CustomProperties>
 </Dashboard>

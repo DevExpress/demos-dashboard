@@ -7,9 +7,11 @@
 '     the code is regenerated.
 ' </auto-generated>
 '------------------------------------------------------------------------------
+
 Imports System
 
 Namespace DashboardDemo.Properties
+
 
     ''' <summary>
     '''   A strongly-typed resource class, for looking up localized strings, etc.
@@ -41,7 +43,6 @@ Namespace DashboardDemo.Properties
                     Dim temp As Global.System.Resources.ResourceManager = New Global.System.Resources.ResourceManager("Resources", GetType(DashboardDemo.Properties.Resources).Assembly)
                     DashboardDemo.Properties.Resources.resourceMan = temp
                 End If
-
                 Return DashboardDemo.Properties.Resources.resourceMan
             End Get
         End Property
@@ -55,8 +56,7 @@ Namespace DashboardDemo.Properties
             Get
                 Return DashboardDemo.Properties.Resources.resourceCulture
             End Get
-
-            Set(ByVal value As Global.System.Globalization.CultureInfo)
+            Set(value As Global.System.Globalization.CultureInfo)
                 DashboardDemo.Properties.Resources.resourceCulture = value
             End Set
         End Property

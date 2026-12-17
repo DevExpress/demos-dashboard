@@ -129,13 +129,13 @@
             // 
             // dsConsumptionTotal
             // 
-            calculatedField1.Expression = "ToDecimal([Consumption] - [Production])";
+            calculatedField1.Expression = "ToDouble([Consumption] - [Production])";
             calculatedField1.Name = "Shortage";
-            calculatedField2.Expression = "ToDecimal(Iif(GetYear([Year]) = [Parameters.Year], [Production], 0.0))";
+            calculatedField2.Expression = "ToDouble(Iif(GetYear([Year]) = [Parameters.Year], [Production], 0.0))";
             calculatedField2.Name = "YearProduction";
-            calculatedField3.Expression = "ToDecimal(Iif(GetYear([Year]) = [Parameters.Year], [Shortage], 0.0))";
+            calculatedField3.Expression = "ToDouble(Iif(GetYear([Year]) = [Parameters.Year], [Shortage], 0.0))";
             calculatedField3.Name = "YearShortage";
-            calculatedField4.Expression = "ToDecimal(Iif(GetYear([Year]) = [Parameters.Year], [Consumption], 0.0))";
+            calculatedField4.Expression = "ToDouble(Iif(GetYear([Year]) = [Parameters.Year], [Consumption], 0.0))";
             calculatedField4.Name = "YearConsumption";
             this.dsConsumptionTotal.CalculatedFields.AddRange(new DevExpress.DashboardCommon.CalculatedField[] {
             calculatedField1,
@@ -173,7 +173,7 @@
             // 
             // dsConsumptionBySector
             // 
-            calculatedField5.Expression = "ToDecimal(Iif(GetYear([Year]) = [Parameters.Year], [Consumption], 0.0))";
+            calculatedField5.Expression = "ToDouble(Iif(GetYear([Year]) = [Parameters.Year], [Consumption], 0.0))";
             calculatedField5.Name = "YearConsumption";
             this.dsConsumptionBySector.CalculatedFields.AddRange(new DevExpress.DashboardCommon.CalculatedField[] {
             calculatedField5});

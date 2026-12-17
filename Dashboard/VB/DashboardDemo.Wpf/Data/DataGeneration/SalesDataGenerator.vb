@@ -4,19 +4,12 @@ Imports System.Linq
 Imports DevExpress.Data.Utils
 
 Namespace DashboardMainDemo
-
     Public MustInherit Class SalesDataGenerator
-
         Public Class Context
-
             Private ReadOnly st As String
-
             Private ReadOnly prodName As String
-
             Private ReadOnly catName As String
-
             Private ReadOnly lPrice As Decimal
-
             Private ReadOnly uSoldGenerator As UnitsSoldRandomGenerator
 
             Public ReadOnly Property State As String
@@ -24,32 +17,28 @@ Namespace DashboardMainDemo
                     Return st
                 End Get
             End Property
-
             Public ReadOnly Property ProductName As String
                 Get
                     Return prodName
                 End Get
             End Property
-
             Public ReadOnly Property CategoryName As String
                 Get
                     Return catName
                 End Get
             End Property
-
             Public ReadOnly Property ListPrice As Decimal
                 Get
                     Return lPrice
                 End Get
             End Property
-
             Public ReadOnly Property UnitsSoldGenerator As UnitsSoldRandomGenerator
                 Get
                     Return uSoldGenerator
                 End Get
             End Property
 
-            Public Sub New(ByVal st As String, ByVal prodName As String, ByVal catName As String, ByVal lPrice As Decimal, ByVal uSoldGenerator As UnitsSoldRandomGenerator)
+            Public Sub New(st As String, prodName As String, catName As String, lPrice As Decimal, uSoldGenerator As UnitsSoldRandomGenerator)
                 Me.st = st
                 Me.prodName = prodName
                 Me.catName = catName
@@ -58,30 +47,22 @@ Namespace DashboardMainDemo
             End Sub
         End Class
 
-        Protected Shared Function GetState(ByVal region As DataRow) As String
+        Protected Shared Function GetState(region As DataRow) As String
             Return region.Field(Of String)("Region")
         End Function
-
-        Protected Shared Function GetProductName(ByVal product As DataRow) As String
+        Protected Shared Function GetProductName(product As DataRow) As String
             Return product.Field(Of String)("Name")
         End Function
-
-        Protected Shared Function GetListPrice(ByVal product As DataRow) As Decimal
+        Protected Shared Function GetListPrice(product As DataRow) As Decimal
             Return product.Field(Of Decimal)("ListPrice")
         End Function
 
         Private ReadOnly ds As DataSet
-
         Private ReadOnly categoriesTable As DataTable
-
         Private ReadOnly productsTable As DataTable
-
         Private ReadOnly regionsTable As DataTable
-
         Private ReadOnly rand As NonCryptographicRandom = New NonCryptographicRandom(1)
-
         Private ReadOnly prodClassesField As ProductClasses
-
         Private ReadOnly regClassesField As RegionClasses
 
         Protected ReadOnly Property Regions As DataRowCollection
@@ -89,32 +70,28 @@ Namespace DashboardMainDemo
                 Return regionsTable.Rows
             End Get
         End Property
-
         Protected ReadOnly Property Products As DataRowCollection
             Get
                 Return productsTable.Rows
             End Get
         End Property
-
         Protected ReadOnly Property ProdClasses As ProductClasses
             Get
                 Return prodClassesField
             End Get
         End Property
-
         Protected ReadOnly Property RegClasses As RegionClasses
             Get
                 Return regClassesField
             End Get
         End Property
-
         Protected ReadOnly Property Random As NonCryptographicRandom
             Get
                 Return rand
             End Get
         End Property
 
-        Protected Sub New(ByVal ds As DataSet)
+        Protected Sub New(ds As DataSet)
             Me.ds = ds
             categoriesTable = ds.Tables("Categories")
             productsTable = ds.Tables("Products")
@@ -122,40 +99,32 @@ Namespace DashboardMainDemo
             prodClassesField = New ProductClasses(productsTable.Rows)
             regClassesField = New RegionClasses(regionsTable.Rows)
         End Sub
-
-        Protected Function GetRegionWeigtht(ByVal region As DataRow) As Double
+        Protected Function GetRegionWeigtht(region As DataRow) As Double
             Return regClassesField(region.Field(Of Integer)("RegionID"))
         End Function
-
-        Protected Function GetProductClass(ByVal product As DataRow) As ProductClass
+        Protected Function GetProductClass(product As DataRow) As ProductClass
             Return prodClassesField(product.Field(Of Integer)("ProductID"))
         End Function
-
-        Protected Function GetCategoryName(ByVal product As DataRow) As String
-            Dim categoryId As Integer = product.Field(Of Integer)("CategoryID")
+        Protected Function GetCategoryName(product As DataRow) As String
+            Dim categoryId = product.Field(Of Integer)("CategoryID")
             Dim categoryRow As DataRow = categoriesTable.AsEnumerable().FirstOrDefault(Function(row) row.Field(Of Integer)("CategoryID") = categoryId)
             Return categoryRow.Field(Of String)("CategoryName")
         End Function
-
-        Protected Function CreateUnitsSoldGenerator(ByVal regionWeight As Double, ByVal productClass As ProductClass) As UnitsSoldRandomGenerator
+        Protected Function CreateUnitsSoldGenerator(regionWeight As Double, productClass As ProductClass) As UnitsSoldRandomGenerator
             Return New UnitsSoldRandomGenerator(rand, CInt(Math.Ceiling(productClass.SaleProbability * regionWeight)))
         End Function
-
-        Protected MustOverride Sub Generate(ByVal context As Context)
-
+        Protected MustOverride Sub Generate(context As Context)
         Protected Overridable Sub EndGenerate()
         End Sub
-
         Public Sub Generate()
             For Each region As DataRow In Regions
-                Dim state As String = GetState(region)
-                Dim regionWeight As Double = GetRegionWeigtht(region)
+                Dim state = GetState(region)
+                Dim regionWeight = GetRegionWeigtht(region)
                 For Each product As DataRow In Products
-                    Dim unitsSoldgenerator As UnitsSoldRandomGenerator = CreateUnitsSoldGenerator(regionWeight, GetProductClass(product))
+                    Dim unitsSoldgenerator = CreateUnitsSoldGenerator(regionWeight, GetProductClass(product))
                     Generate(New Context(state, GetProductName(product), GetCategoryName(product), GetListPrice(product), unitsSoldgenerator))
                 Next
             Next
-
             EndGenerate()
         End Sub
     End Class

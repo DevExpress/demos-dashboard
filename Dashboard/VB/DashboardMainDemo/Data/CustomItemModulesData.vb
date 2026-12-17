@@ -1,4 +1,3 @@
-Imports System
 Imports System.Collections.Generic
 
 Namespace DashboardMainDemo
@@ -7,30 +6,30 @@ Namespace DashboardMainDemo
 
         Const trillionMultiplier As Long = 1000000000000
 
-        Const totalExportUSA As Double = 2.377
+        Const totalExportUSA As Decimal = 2.377D
 
-        Const totalExportGermany As Double = 2.004
+        Const totalExportGermany As Decimal = 2.004D
 
-        Const totalExportFrance As Double = 0.969
+        Const totalExportFrance As Decimal = 0.969D
 
-        Const totalExportItaly As Double = 0.6873
+        Const totalExportItaly As Decimal = 0.6873D
 
-        Const totalExportUK As Double = 0.9019
+        Const totalExportUK As Decimal = 0.9019D
 
-        Const totalExportCanada As Double = 0.6188
+        Const totalExportCanada As Decimal = 0.6188D
 
-        Const totalExportChina As Double = 2.49
+        Const totalExportChina As Decimal = 2.49D
 
-        Const totalExportAustralia As Double = 0.4046
+        Const totalExportAustralia As Decimal = 0.4046D
 
-        Const totalExportMexico As Double = 0.49159
+        Const totalExportMexico As Decimal = 0.49159D
 
-        Const totalExportJapan As Double = 1.084
+        Const totalExportJapan As Decimal = 1.084D
 
-        Const totalExportBrazil As Double = 0.2914
+        Const totalExportBrazil As Decimal = 0.2914D
 
         Public Shared Function GetExportData() As List(Of Export)
-            Return New List(Of Export)() From {New Export("United States", "Canada", totalExportUSA, 0.17), New Export("United States", "Mexico", totalExportUSA, 0.16), New Export("United States", "China", totalExportUSA, 0.07), New Export("United States", "Japan", totalExportUSA, 0.05), New Export("Germany", "United States", totalExportGermany, 0.09), New Export("Germany", "France", totalExportGermany, 0.08), New Export("Germany", "China", totalExportGermany, 0.07), New Export("Germany", "Netherlands", totalExportGermany, 0.06), New Export("Germany", "United Kingdom", totalExportGermany, 0.06), New Export("Germany", "Italy", totalExportGermany, 0.05), New Export("Germany", "Poland", totalExportGermany, 0.05), New Export("Germany", "Austria", totalExportGermany, 0.05), New Export("France", "Germany", totalExportFrance, 0.14), New Export("France", "United States", totalExportFrance, 0.08), New Export("France", "Italy", totalExportFrance, 0.07), New Export("France", "Spain", totalExportFrance, 0.07), New Export("France", "Belgium", totalExportFrance, 0.07), New Export("France", "United Kingdom", totalExportFrance, 0.07), New Export("Italy", "Germany", totalExportItaly, 0.12), New Export("Italy", "France", totalExportItaly, 0.11), New Export("Italy", "United States", totalExportItaly, 0.10), New Export("Italy", "United Kingdom", totalExportItaly, 0.05), New Export("Italy", "Spain", totalExportItaly, 0.05), New Export("Italy", "Switzerland", totalExportItaly, 0.05), New Export("United Kingdom", "United States", totalExportUK, 0.15), New Export("United Kingdom", "Germany", totalExportUK, 0.10), New Export("United Kingdom", "China", totalExportUK, 0.07), New Export("United Kingdom", "Netherlands", totalExportUK, 0.07), New Export("United Kingdom", "France", totalExportUK, 0.07), New Export("United Kingdom", "Ireland", totalExportUK, 0.06), New Export("Canada", "United States", totalExportCanada, 0.73), New Export("China", "United States", totalExportChina, 0.17), New Export("China", "Hong Kong", totalExportChina, 0.10), New Export("China", "Japan", totalExportChina, 0.06), New Export("Australia", "China", totalExportAustralia, 0.39), New Export("Australia", "Japan", totalExportAustralia, 0.15), New Export("Australia", "South Korea", totalExportAustralia, 0.07), New Export("Australia", "India", totalExportAustralia, 0.05), New Export("Mexico", "United States", totalExportMexico, 0.75), New Export("Japan", "United States", totalExportJapan, 0.19), New Export("Japan", "China", totalExportJapan, 0.18), New Export("Japan", "South Korea", totalExportJapan, 0.06), New Export("Japan", "Taiwan", totalExportJapan, 0.06), New Export("Brazil", "China", totalExportBrazil, 0.28), New Export("Brazil", "United States", totalExportBrazil, 0.13)}
+            Return New List(Of Export)() From {New Export("United States", "Canada", totalExportUSA, 0.17D), New Export("United States", "Mexico", totalExportUSA, 0.16D), New Export("United States", "China", totalExportUSA, 0.07D), New Export("United States", "Japan", totalExportUSA, 0.05D), New Export("Germany", "United States", totalExportGermany, 0.09D), New Export("Germany", "France", totalExportGermany, 0.08D), New Export("Germany", "China", totalExportGermany, 0.07D), New Export("Germany", "Netherlands", totalExportGermany, 0.06D), New Export("Germany", "United Kingdom", totalExportGermany, 0.06D), New Export("Germany", "Italy", totalExportGermany, 0.05D), New Export("Germany", "Poland", totalExportGermany, 0.05D), New Export("Germany", "Austria", totalExportGermany, 0.05D), New Export("France", "Germany", totalExportFrance, 0.14D), New Export("France", "United States", totalExportFrance, 0.08D), New Export("France", "Italy", totalExportFrance, 0.07D), New Export("France", "Spain", totalExportFrance, 0.07D), New Export("France", "Belgium", totalExportFrance, 0.07D), New Export("France", "United Kingdom", totalExportFrance, 0.07D), New Export("Italy", "Germany", totalExportItaly, 0.12D), New Export("Italy", "France", totalExportItaly, 0.11D), New Export("Italy", "United States", totalExportItaly, 0.10D), New Export("Italy", "United Kingdom", totalExportItaly, 0.05D), New Export("Italy", "Spain", totalExportItaly, 0.05D), New Export("Italy", "Switzerland", totalExportItaly, 0.05D), New Export("United Kingdom", "United States", totalExportUK, 0.15D), New Export("United Kingdom", "Germany", totalExportUK, 0.10D), New Export("United Kingdom", "China", totalExportUK, 0.07D), New Export("United Kingdom", "Netherlands", totalExportUK, 0.07D), New Export("United Kingdom", "France", totalExportUK, 0.07D), New Export("United Kingdom", "Ireland", totalExportUK, 0.06D), New Export("Canada", "United States", totalExportCanada, 0.73D), New Export("China", "United States", totalExportChina, 0.17D), New Export("China", "Hong Kong", totalExportChina, 0.10D), New Export("China", "Japan", totalExportChina, 0.06D), New Export("Australia", "China", totalExportAustralia, 0.39D), New Export("Australia", "Japan", totalExportAustralia, 0.15D), New Export("Australia", "South Korea", totalExportAustralia, 0.07D), New Export("Australia", "India", totalExportAustralia, 0.05D), New Export("Mexico", "United States", totalExportMexico, 0.75D), New Export("Japan", "United States", totalExportJapan, 0.19D), New Export("Japan", "China", totalExportJapan, 0.18D), New Export("Japan", "South Korea", totalExportJapan, 0.06D), New Export("Japan", "Taiwan", totalExportJapan, 0.06D), New Export("Brazil", "China", totalExportBrazil, 0.28D), New Export("Brazil", "United States", totalExportBrazil, 0.13D)}
         End Function
 
         Public Shared Function GetContinentData() As List(Of CountryInformation)
@@ -45,10 +44,10 @@ Namespace DashboardMainDemo
 
             Public Property Sum As Decimal
 
-            Public Sub New(ByVal exporter As String, ByVal importer As String, ByVal exporterTotalExportValue As Double, ByVal shareOfExports As Double)
+            Public Sub New(ByVal exporter As String, ByVal importer As String, ByVal exporterTotalExportValue As Decimal, ByVal shareOfExports As Decimal)
                 Me.Exporter = exporter
                 Me.Importer = importer
-                Sum = Convert.ToDecimal(exporterTotalExportValue * trillionMultiplier * shareOfExports)
+                Sum = exporterTotalExportValue * trillionMultiplier * shareOfExports
             End Sub
         End Class
 

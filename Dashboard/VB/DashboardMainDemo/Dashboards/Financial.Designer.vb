@@ -451,6 +451,7 @@ Namespace DashboardMainDemo.Dashboards
             gridDimensionColumn1.AddDataItem("Dimension", dimension6)
             measure10.DataMember = "Profit"
             measure10.Name = "Profit"
+            measure10.NumericFormat.FormatType = DevExpress.DashboardCommon.DataItemNumericFormatType.Currency
             gridMeasureColumn1.Weight = 55.23952095808383R
             gridMeasureColumn1.WidthType = DevExpress.DashboardCommon.GridColumnFixedWidthType.FitToContent
             gridMeasureColumn1.AddDataItem("Measure", measure10)
@@ -491,7 +492,7 @@ Namespace DashboardMainDemo.Dashboards
             ' 
             ' dashboardExcelDataSource5
             ' 
-            calculatedField1.Expression = "ToDecimal([SellValue] - [BuyValue])"
+            calculatedField1.Expression = "ToDouble([SellValue] - [BuyValue])"
             calculatedField1.Name = "Profit"
             Me.dashboardExcelDataSource5.CalculatedFields.AddRange(New DevExpress.DashboardCommon.CalculatedField() {calculatedField1})
             Me.dashboardExcelDataSource5.ComponentName = "dashboardExcelDataSource5"

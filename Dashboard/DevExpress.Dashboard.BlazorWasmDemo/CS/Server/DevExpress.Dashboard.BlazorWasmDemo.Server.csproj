@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Project Sdk="Microsoft.NET.Sdk.Web">
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <AssemblyName>DevExpress.Dashboard.BlazorWasmDemo.Server</AssemblyName>
     <RootNamespace>DevExpress.Dashboard.BlazorWasmDemo.Server</RootNamespace>
   </PropertyGroup>
@@ -9,8 +9,8 @@
     <PackageReference Include="Microsoft.Data.Sqlite" />
     <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" />
     <PackageReference Include="System.Drawing.Common" />
-    <PackageReference Include="DevExpress.AspNetCore.Dashboard" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Drawing.Skia" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.AspNetCore.Dashboard" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Drawing.Skia" VersionOverride="26.2.3" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Client\DevExpress.Dashboard.BlazorWasmDemo.Client.csproj" />

@@ -1,14 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8"?><Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <AssemblyName>DevExpress.Dashboard.BlazorWasmDemo.Client</AssemblyName>
     <RootNamespace>DevExpress.Dashboard.BlazorWasmDemo.Client</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" PrivateAssets="all" />
-    <PackageReference Include="DevExpress.Blazor.Dashboard" VersionOverride="26.1.7" />
-    <PackageReference Include="System.Net.Http.Json" />
+    <PackageReference Include="DevExpress.Blazor.Dashboard" VersionOverride="26.2.3" />
   </ItemGroup>
   <ItemGroup>
     <Compile Remove="**" />

@@ -1,6 +1,5 @@
 Imports DashboardMainDemo.Modules
 Imports DevExpress.DXperience.Demos
-Imports DevExpress.Utils
 Imports DevExpress.XtraBars
 Imports DevExpress.XtraBars.Ribbon
 
@@ -9,7 +8,7 @@ Namespace DashboardMainDemo
     Public Class DashboardRibbonMenuManager
         Inherits RibbonMenuManager
 
-        Const EditDashboardImageName As String = "DashboardMainDemo.Images.EditDashboard.svg"
+        Const EditDashboardImageUri As String = "dashboards/dashboarddesigner"
 
         Const DashboardPageGroupName As String = "Dashboard"
 
@@ -28,7 +27,7 @@ Namespace DashboardMainDemo
             parentForm.MainPage.Groups.Insert(0, pageGroup)
             Dim editDashboardBarItem As BarButtonItem = New BarButtonItem(ribbon.Manager, EditDashboardButtonName)
             AddHandler editDashboardBarItem.ItemClick, AddressOf EditDashboardItemClick
-            editDashboardBarItem.ImageOptions.SvgImage = ResourceImageHelperCore.CreateSvgImageFromResources(EditDashboardImageName, GetType(frmMain).Assembly)
+            editDashboardBarItem.ImageOptions.ImageUri.Uri = EditDashboardImageUri
             pageGroup.ItemLinks.Add(editDashboardBarItem)
         End Sub
 

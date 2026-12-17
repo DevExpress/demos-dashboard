@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using DevExpress.DashboardCommon;
 using DevExpress.DashboardWin;
-using DevExpress.Utils.Svg;
+using DevExpress.Utils;
 
 namespace DashboardMainDemo.Modules {
     public partial class SalesOverview : DashboardTutorialControl {
@@ -98,9 +98,19 @@ namespace DashboardMainDemo.Modules {
             }
         }
 
+        const string RegionImageKey = "Region";
+        readonly SvgImageCollection regionImages = CreateRegionImages();
+
+        static SvgImageCollection CreateRegionImages() {
+            SvgImageCollection images = new SvgImageCollection();
+            images.Add(RegionImageKey, "windemoicons/dashboardmaindemo/dashboardmaindemo_usa");
+            return images;
+        }
+
         public SalesOverview()
             : base() {
             InitializeComponent();
+            components.Add(regionImages);
         }
         protected override void SubscribeDashboardEvents() {
             Viewer.SetInitialDashboardState += DashboardViewer_SetInitialDashboardState;
@@ -113,7 +123,7 @@ namespace DashboardMainDemo.Modules {
             e.Text = string.Format("{0} - {1}", e.Text, SelectedState);
 
             DashboardToolbarItem statesButton = new DashboardToolbarItem("Select Region") {
-                SvgImage = SvgImage.FromResources("DashboardMainDemo.Images.USA.svg", typeof(frmMain).Assembly)
+                SvgImage = regionImages[RegionImageKey]
             };
 
             foreach(KeyValuePair<string, DashboardState> pair in States) {

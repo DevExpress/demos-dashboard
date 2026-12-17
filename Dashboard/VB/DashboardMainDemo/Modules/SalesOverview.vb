@@ -2,7 +2,7 @@ Imports System
 Imports System.Collections.Generic
 Imports DevExpress.DashboardCommon
 Imports DevExpress.DashboardWin
-Imports DevExpress.Utils.Svg
+Imports DevExpress.Utils
 
 Namespace DashboardMainDemo.Modules
 
@@ -51,9 +51,20 @@ Namespace DashboardMainDemo.Modules
             End Set
         End Property
 
+        Const RegionImageKey As String = "Region"
+
+        Private ReadOnly regionImages As SvgImageCollection = CreateRegionImages()
+
+        Private Shared Function CreateRegionImages() As SvgImageCollection
+            Dim images As SvgImageCollection = New SvgImageCollection()
+            images.Add(RegionImageKey, "windemoicons/dashboardmaindemo/dashboardmaindemo_usa")
+            Return images
+        End Function
+
         Public Sub New()
             MyBase.New()
             InitializeComponent()
+            components.Add(regionImages)
         End Sub
 
         Protected Overrides Sub SubscribeDashboardEvents()
@@ -67,7 +78,7 @@ Namespace DashboardMainDemo.Modules
 
         Private Sub DashboardViewer_CustomizeDashboardTitle(ByVal sender As Object, ByVal e As CustomizeDashboardTitleEventArgs)
             e.Text = String.Format("{0} - {1}", e.Text, SelectedState)
-            Dim statesButton As DashboardToolbarItem = New DashboardToolbarItem("Select Region") With {.SvgImage = SvgImage.FromResources("DashboardMainDemo.Images.USA.svg", GetType(frmMain).Assembly)}
+            Dim statesButton As DashboardToolbarItem = New DashboardToolbarItem("Select Region") With {.SvgImage = regionImages(RegionImageKey)}
             For Each pair As KeyValuePair(Of String, DashboardState) In States
                 Dim clickAction As Action(Of DashboardToolbarItemClickEventArgs) = Sub(args)
                     SelectedState = args.Item.Tag.ToString()

@@ -14,7 +14,7 @@ Interactive demos with source code that illustrate DevExpress Dashboard features
 
 ## Prerequisites
 
-Refer to the following DevExpress help topic for information on system requirements (v26.1): [System Requirements](https://docs.devexpress.com/Dashboard/12049/dashboard#prerequisites).
+Refer to the following DevExpress help topic for information on system requirements (v26.2): [System Requirements](https://docs.devexpress.com/Dashboard/12049/dashboard#prerequisites).
 
 Demo projects targeting .NET Framework 4.6.2+ require installation via the DevExpress Unified Installer on a local machine.
 

@@ -140,16 +140,16 @@
             // dsCountries
             // 
             calculatedField1.DataType = DevExpress.DashboardCommon.CalculatedFieldType.Object;
-            calculatedField1.Expression = "ToDecimal(Iif(GetYear([Year]) = [Parameters.Year], [Import], 0))";
+            calculatedField1.Expression = "ToDouble(Iif(GetYear([Year]) = [Parameters.Year], [Import], 0))";
             calculatedField1.Name = "YearImport";
             calculatedField2.DataType = DevExpress.DashboardCommon.CalculatedFieldType.Object;
-            calculatedField2.Expression = "ToDecimal(Iif(GetYear([Year]) = [Parameters.Year], [Production], 0))";
+            calculatedField2.Expression = "ToDouble(Iif(GetYear([Year]) = [Parameters.Year], [Production], 0))";
             calculatedField2.Name = "YearProduction";
             calculatedField3.DataType = DevExpress.DashboardCommon.CalculatedFieldType.Object;
-            calculatedField3.Expression = "ToDecimal([YearProduction] + [YearImport])";
+            calculatedField3.Expression = "ToDouble([YearProduction] + [YearImport])";
             calculatedField3.Name = "YearTotal";
             calculatedField4.DataType = DevExpress.DashboardCommon.CalculatedFieldType.Object;
-            calculatedField4.Expression = "ToDecimal(Iif(Sum([YearTotal]) = 0, 0, Sum([YearProduction]) / Sum([YearTotal])))" +
+            calculatedField4.Expression = "ToDouble(Iif(Sum([YearTotal]) = 0, 0, Sum([YearProduction]) / Sum([YearTotal])))" +
     "";
             calculatedField4.Name = "DomesticShare";
             this.dsCountries.CalculatedFields.AddRange(new DevExpress.DashboardCommon.CalculatedField[] {

@@ -5,24 +5,19 @@ Imports DevExpress.Mvvm.Native
 Imports DevExpress.Xpf.DemoBase
 
 Namespace DashboardDemo
-
     Public Class DashboardDemoModule
         Inherits DemoModule
-
     End Class
 
     Public Module DemoUtils
-
-        Public Sub PatchDataSourceConnectionParameters(ByVal parameters As ExcelDataSourceConnectionParameters)
+        Public Sub PatchDataSourceConnectionParameters(parameters As ExcelDataSourceConnectionParameters)
             parameters.Do(Sub(x) x.FileName = DataDirectoryHelper.GetFile(x.FileName.Replace("|DataDirectory|", String.Empty), DataDirectoryHelper.DataFolderName))
         End Sub
-
-        Public Sub PatchDataSourceConnectionParameters(ByVal parameters As ExtractDataSourceConnectionParameters)
+        Public Sub PatchDataSourceConnectionParameters(parameters As ExtractDataSourceConnectionParameters)
             parameters.Do(Sub(x) x.FileName = DataDirectoryHelper.GetFile(x.FileName, DataDirectoryHelper.DataFolderName))
         End Sub
-
-        Public Function LoadData(ByVal fileName As String) As DataSet
-            Dim path As String = DataDirectoryHelper.GetFile($"{fileName}.xml", DataDirectoryHelper.DataFolderName)
+        Public Function LoadData(fileName As String) As DataSet
+            Dim path = DataDirectoryHelper.GetFile($"{fileName}.xml", DataDirectoryHelper.DataFolderName)
             Dim ds As DataSet = New DataSet()
             ds.ReadXml(path, XmlReadMode.ReadSchema)
             Return ds

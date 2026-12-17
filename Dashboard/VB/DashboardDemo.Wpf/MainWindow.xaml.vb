@@ -7,31 +7,28 @@ Imports DevExpress.Xpf.Core
 Imports DevExpress.Xpf.DemoBase
 
 Namespace DashboardDemo
-
     Public Partial Class MainWindow
         Inherits DemoShellWindow
 
-        Private Shared _Instance As MainWindow
-
+        Private Shared _Instance As DashboardDemo.MainWindow
         Shared Sub New()
-            Call DemoPreloadHelper.PreloadThemeAsync(PreloadCategories.Core, PreloadCategories.LayoutControl, PreloadCategories.Ribbon, PreloadCategories.Docking, PreloadCategories.Accordion, PreloadCategories.Grid, PreloadCategories.Charts)
+            DemoPreloadHelper.PreloadThemeAsync(PreloadCategories.Core, PreloadCategories.LayoutControl, PreloadCategories.Ribbon, PreloadCategories.Docking, PreloadCategories.Accordion, PreloadCategories.Grid, PreloadCategories.Charts)
         End Sub
 
         Public Shared Property Instance As MainWindow
             Get
                 Return _Instance
             End Get
-
-            Private Set(ByVal value As MainWindow)
+            Private Set(value As MainWindow)
                 _Instance = value
             End Set
         End Property
-
         Public Sub New()
-            Dim imagesDirectory As String = Path.GetFullPath(DataDirectoryHelper.GetDirectory("Data\ProductDetailsImages"))
-            Dim dataDirectory As String = Path.GetFullPath(Path.Combine(imagesDirectory, ".."))
+            Dim imagesDirectory = Path.GetFullPath(DataDirectoryHelper.GetDirectory("Data\ProductDetailsImages"))
+            Dim dataDirectory = Path.GetFullPath(Path.Combine(imagesDirectory, ".."))
             AccessSettings.DataResources.SetRules(DirectoryAccessRule.Allow(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Data"), dataDirectory))
             AccessSettings.StaticResources.SetRules(DirectoryAccessRule.Allow(imagesDirectory))
+
             Instance = Me
             AllowAnimation = False
             InitializeComponent()
@@ -41,8 +38,7 @@ Namespace DashboardDemo
             MyBase.OnCurrentDemoChanged()
             If CurrentDemoModule IsNot Nothing Then ShowSplashScreen()
         End Sub
-
-        Protected Overrides Sub OnDemoModuleCompletelyLoaded(ByVal demo As DemoModule)
+        Protected Overrides Sub OnDemoModuleCompletelyLoaded(demo As DemoModule)
             MyBase.OnDemoModuleCompletelyLoaded(demo)
             Dispatcher.InvokeAsync(Sub() HideSplashScreen(), DispatcherPriority.ContextIdle)
         End Sub

@@ -248,7 +248,7 @@ Namespace DashboardMainDemo.Dashboards
             formatConditionValue1.Condition = DevExpress.DashboardCommon.DashboardFormatCondition.LessOrEqual
             iconSettings1.IconType = DevExpress.DashboardCommon.FormatConditionIconType.IndicatorRedFlag
             formatConditionValue1.StyleSettings = iconSettings1
-            formatConditionValue1.Value1 = -0.02R
+            formatConditionValue1.Value1 = New Decimal(New Integer() {2, 0, 0, -2147352576})
             cardItemDeltaFormatRule1.Condition = formatConditionValue1
             cardItemDeltaFormatRule1.DeltaValueType = DevExpress.DashboardCommon.DeltaValueType.PercentVariation
             cardItemDeltaFormatRule1.Name = "FormatRule 1"
@@ -257,7 +257,7 @@ Namespace DashboardMainDemo.Dashboards
             formatConditionValue2.Condition = DevExpress.DashboardCommon.DashboardFormatCondition.GreaterOrEqual
             iconSettings2.IconType = DevExpress.DashboardCommon.FormatConditionIconType.IndicatorGreenFlag
             formatConditionValue2.StyleSettings = iconSettings2
-            formatConditionValue2.Value1 = 0.02R
+            formatConditionValue2.Value1 = New Decimal(New Integer() {2, 0, 0, 131072})
             cardItemDeltaFormatRule2.Condition = formatConditionValue2
             cardItemDeltaFormatRule2.DeltaValueType = DevExpress.DashboardCommon.DeltaValueType.PercentVariation
             cardItemDeltaFormatRule2.Name = "FormatRule 2"

@@ -1,5 +1,5 @@
 ﻿<%@ Page MasterPageFile="~/DemoLayout.master" Language="C#" AutoEventWireup="true" Inherits="ASPxDashboardDemo._Default" Codebehind="Default.aspx.cs" %>
-<%@ Register Assembly="DevExpress.Dashboard.v26.1.Web.WebForms, Version=26.1.7.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" Namespace="DevExpress.DashboardWeb" TagPrefix="dx" %>
+<%@ Register Assembly="DevExpress.Dashboard.v26.2.Web.WebForms, Version=26.2.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" Namespace="DevExpress.DashboardWeb" TagPrefix="dx" %>
 <asp:Content ContentPlaceHolderID="DemoLayoutContentPlaceHolder" runat="server">
     <script>
         function getDashboardControl() {
@@ -28,6 +28,7 @@
     <script src="Content/d3-funnel/d3.min.js?v=7"></script>
     <script src="Content/d3-funnel/d3-funnel.min.js?v=2"></script>
     <script src="Content/d3-funnel/funnel-d3-item.js?v=1"></script>
+    <script src="Content/ol.js?v=1"></script>
     <script src="Content/online-map-item.js?v=1"></script>
     <script src="Content/webpage-item.js?v=1"></script>
     <!--         Custom API                      -->

@@ -9,8 +9,7 @@
         config.ConfigureDashboards(x => x.RegisterRichEditScripts());
     })
 
-<DxDashboard Endpoint="dashboardControl"
-             @bind-WorkingMode="@BoundWorkingMode"
+<DxDashboard @bind-WorkingMode="@BoundWorkingMode"
              @bind-DashboardId="@BoundDashboardId"
              style="width: 100%; height: 100%;">
 

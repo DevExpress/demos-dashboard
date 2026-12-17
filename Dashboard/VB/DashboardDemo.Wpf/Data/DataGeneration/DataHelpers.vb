@@ -5,27 +5,20 @@ Imports System.Data
 Imports DevExpress.Data.Utils
 
 Namespace DashboardMainDemo
-
     Public Module DataHelper
-
-        Public Function Random(ByVal pRandom As NonCryptographicRandom, ByVal deviation As Double, ByVal positive As Boolean) As Double
-            Dim rand As Integer = pRandom.Next(If(positive, 0, -1000000), 1000000)
-            Return CDbl(rand) / 1000000 * deviation
+        Public Function Random(pRandom As NonCryptographicRandom, deviation As Double, positive As Boolean) As Double
+            Dim rand = pRandom.Next(If(positive, 0, -1000000), 1000000)
+            Return rand / 1000000 * deviation
         End Function
-
-        Public Function Random(ByVal pRandom As NonCryptographicRandom, ByVal deviation As Double) As Double
+        Public Function Random(pRandom As NonCryptographicRandom, deviation As Double) As Double
             Return Random(pRandom, deviation, False)
         End Function
     End Module
 
     Public Class ProductClass
-
         Private ReadOnly productIDs As List(Of Integer) = New List(Of Integer)()
-
         Private ReadOnly minPrice As Decimal?
-
         Private ReadOnly maxPrice As Decimal?
-
         Private ReadOnly saleProbabilityField As Double
 
         Public ReadOnly Property SaleProbability As Double
@@ -34,49 +27,44 @@ Namespace DashboardMainDemo
             End Get
         End Property
 
-        Public Sub New(ByVal minPrice As Decimal?, ByVal maxPrice As Decimal?, ByVal saleProbability As Double)
+        Public Sub New(minPrice As Decimal?, maxPrice As Decimal?, saleProbability As Double)
             Me.minPrice = minPrice
             Me.maxPrice = maxPrice
             saleProbabilityField = saleProbability
         End Sub
-
-        Public Function AddProduct(ByVal productID As Integer, ByVal price As Decimal) As Boolean
-            Dim satisfyMinPrice As Boolean = Not minPrice.HasValue OrElse price >= minPrice.Value
-            Dim satisfyMaxPrice As Boolean = Not maxPrice.HasValue OrElse price < maxPrice.Value
+        Public Function AddProduct(productID As Integer, price As Decimal) As Boolean
+            Dim satisfyMinPrice = Not minPrice.HasValue OrElse price >= minPrice.Value
+            Dim satisfyMaxPrice = Not maxPrice.HasValue OrElse price < maxPrice.Value
             If satisfyMinPrice AndAlso satisfyMaxPrice Then
                 productIDs.Add(productID)
                 Return True
             End If
-
             Return False
         End Function
-
-        Public Function ContainsProduct(ByVal productID As Integer) As Boolean
+        Public Function ContainsProduct(productID As Integer) As Boolean
             Return productIDs.Contains(productID)
         End Function
     End Class
 
     Public Class ProductClasses
         Inherits List(Of ProductClass)
-
-        Default Public Overloads ReadOnly Property Item(ByVal productID As Integer) As ProductClass
+        Default Public Overloads ReadOnly Property Item(productID As Integer) As ProductClass
             Get
                 For Each productClass As ProductClass In Me
                     If productClass.ContainsProduct(productID) Then Return productClass
                 Next
-
                 Throw New ArgumentException("procutID")
             End Get
         End Property
 
-        Public Sub New(ByVal products As ICollection)
+        Public Sub New(products As ICollection)
             Add(New ProductClass(Nothing, 100D, 0.5))
             Add(New ProductClass(100D, 500D, 0.4))
             Add(New ProductClass(500D, 1500D, 0.3))
             Add(New ProductClass(1500D, Nothing, 0.2))
             For Each product As DataRow In products
-                Dim productID As Integer = CInt(product("ProductID"))
-                Dim listPrice As Decimal = CDec(product("ListPrice"))
+                Dim productID As Integer = product("ProductID")
+                Dim listPrice As Decimal = product("ListPrice")
                 For Each productClass As ProductClass In Me
                     If productClass.AddProduct(productID, listPrice) Then Exit For
                 Next
@@ -86,36 +74,27 @@ Namespace DashboardMainDemo
 
     Public Class RegionClasses
         Inherits Dictionary(Of Integer, Double)
-
-        Public Sub New(ByVal regions As ICollection)
+        Public Sub New(regions As ICollection)
             Dim numberEmployeesMin As Integer? = Nothing
             For Each region As DataRow In regions
-                Dim numberEmployees As Short = CShort(region("NumberEmployees"))
+                Dim numberEmployees As Short = region("NumberEmployees")
                 numberEmployeesMin = If(numberEmployeesMin.HasValue, Math.Min(numberEmployeesMin.Value, numberEmployees), numberEmployees)
             Next
-
             For Each region As DataRow In regions
-                Add(CInt(region("RegionID")), CShort(region("NumberEmployees")) / CDbl(numberEmployeesMin.Value))
+                Add(CInt(region("RegionID")), CShort(region("NumberEmployees")) / numberEmployeesMin.Value)
             Next
         End Sub
     End Class
 
     Public Class UnitsSoldRandomGenerator
-
         Const MinUnitsSold As Integer = 5
 
         Private ReadOnly rand As NonCryptographicRandom
-
         Private ReadOnly startUnitsSold As Integer
-
         Private prevUnitsSold As Integer?
-
         Private prevPrevUnitsSold As Integer?
-
         Private unitsSoldField As Integer
-
         Private unitsSoldTargetField As Integer
-
         Private isFirst As Boolean = True
 
         Public ReadOnly Property UnitsSold As Integer
@@ -123,41 +102,37 @@ Namespace DashboardMainDemo
                 Return unitsSoldField
             End Get
         End Property
-
         Public ReadOnly Property UnitsSoldTarget As Integer
             Get
                 Return unitsSoldTargetField
             End Get
         End Property
 
-        Public Sub New(ByVal rand As NonCryptographicRandom, ByVal startUnitsSold As Integer)
+        Public Sub New(rand As NonCryptographicRandom, startUnitsSold As Integer)
+
             Me.rand = rand
             Me.startUnitsSold = Math.Max(startUnitsSold, MinUnitsSold)
         End Sub
-
         Public Sub [Next]()
             If isFirst Then
                 unitsSoldField = startUnitsSold
                 isFirst = False
             Else
-                unitsSoldField = unitsSoldField + CInt(Math.Round(DataHelper.Random(rand, unitsSoldField * 0.5)))
+                unitsSoldField = unitsSoldField + CInt(Math.Round(Random(rand, unitsSoldField * 0.5)))
                 unitsSoldField = Math.Max(unitsSoldField, MinUnitsSold)
             End If
-
-            Dim unitsSoldSum As Integer = unitsSoldField
-            Dim count As Integer = 1
+            Dim unitsSoldSum = unitsSoldField
+            Dim count = 1
             If prevUnitsSold.HasValue Then
                 unitsSoldSum += prevUnitsSold.Value
                 count += 1
             End If
-
             If prevPrevUnitsSold.HasValue Then
                 unitsSoldSum += prevPrevUnitsSold.Value
                 count += 1
             End If
-
-            unitsSoldTargetField = CInt(Math.Round(CDbl(unitsSoldSum) / count))
-            unitsSoldTargetField = unitsSoldTargetField + CInt(Math.Round(DataHelper.Random(rand, unitsSoldTargetField)))
+            unitsSoldTargetField = CInt(Math.Round(unitsSoldSum / count))
+            unitsSoldTargetField = unitsSoldTargetField + CInt(Math.Round(Random(rand, unitsSoldTargetField)))
             prevPrevUnitsSold = prevUnitsSold
             prevUnitsSold = unitsSoldField
         End Sub

@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Builder;
+﻿using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -9,13 +9,12 @@ using DevExpress.DashboardAspNetCore;
 using DevExpress.DashboardCommon;
 using DevExpress.DashboardWeb;
 using DevExpress.Security.Resources;
-using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.DependencyInjection.Extensions;
 using System.Globalization;
 using System.IO;
 using DashboardMainDemo;
 using System.Runtime.InteropServices;
 using DevExpress.Data;
+using DevExpress.DashboardBlazor;
 
 namespace DevExpress.Dashboard.BlazorServerDemo {
     public class Startup {
@@ -51,19 +50,22 @@ namespace DevExpress.Dashboard.BlazorServerDemo {
             services
                 .AddResponseCompression()
                 .AddDistributedMemoryCache()
-                .AddSession()
-                .AddDevExpressControls()
-                .AddControllersWithViews();
+                .AddDevExpressControls();
+
+            services.AddDevExpressBlazorDashboard();
 
             services.AddScoped((IServiceProvider serviceProvider) => {
                 var configurator = new DashboardConfigurator();
-                configurator.SetDashboardStorage(serviceProvider.GetService<SessionDashboardStorage>());
+
+                configurator.SetDashboardStorage(serviceProvider.GetRequiredService<CircuitDashboardStorage>());
                 //configurator.SetDashboardStorage(new DashboardFileStorage(Path.Combine(Env.ContentRootPath, "App_Data", "Dashboards"))); // Uncomment this line to use the App_Data/Dashboards folder to store dashboards.
 
                 DataSourceInMemoryStorage dataSourceStorage = new DataSourceInMemoryStorage();
                 dataSourceStorage.RegisterDataSource(DataSourceGenerator.CreateNWindDataSource().SaveToXml());
                 configurator.SetDataSourceStorage(dataSourceStorage);
-                configurator.SetConnectionStringsProvider(serviceProvider.GetService<SessionConnectionStringsStorage>());
+
+                configurator.SetConnectionStringsProvider(new DashboardConnectionStringsProvider(Configuration));
+
                 configurator.CustomExport += (s, e) => { 
                     ChartLineOptionsExtension.UpdateExportControl(e); 
                 };
@@ -73,9 +75,7 @@ namespace DevExpress.Dashboard.BlazorServerDemo {
                 return configurator;
             });
 
-            services.TryAddSingleton<IHttpContextAccessor, HttpContextAccessor>();
-            services.AddTransient<SessionDashboardStorage>();
-            services.AddTransient<SessionConnectionStringsStorage>();
+            services.AddScoped<CircuitDashboardStorage>();
         }
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env) {
@@ -91,11 +91,9 @@ namespace DevExpress.Dashboard.BlazorServerDemo {
 
             app.UseRouting();
             app.UseResponseCompression();
-            app.UseSession();
             app.UseDevExpressControls();
 
             app.UseEndpoints(endpoints => {
-                endpoints.MapDashboardRoute("dashboardControl", "DefaultDashboard");
                 endpoints.MapBlazorHub();
                 endpoints.MapFallbackToPage("/_Host");
             });

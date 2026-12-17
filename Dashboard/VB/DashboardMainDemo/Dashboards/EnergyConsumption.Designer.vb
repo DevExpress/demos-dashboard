@@ -129,13 +129,13 @@ Namespace DashboardMainDemo.Dashboards
             ' 
             ' dsConsumptionTotal
             ' 
-            calculatedField1.Expression = "ToDecimal([Consumption] - [Production])"
+            calculatedField1.Expression = "ToDouble([Consumption] - [Production])"
             calculatedField1.Name = "Shortage"
-            calculatedField2.Expression = "ToDecimal(Iif(GetYear([Year]) = [Parameters.Year], [Production], 0.0))"
+            calculatedField2.Expression = "ToDouble(Iif(GetYear([Year]) = [Parameters.Year], [Production], 0.0))"
             calculatedField2.Name = "YearProduction"
-            calculatedField3.Expression = "ToDecimal(Iif(GetYear([Year]) = [Parameters.Year], [Shortage], 0.0))"
+            calculatedField3.Expression = "ToDouble(Iif(GetYear([Year]) = [Parameters.Year], [Shortage], 0.0))"
             calculatedField3.Name = "YearShortage"
-            calculatedField4.Expression = "ToDecimal(Iif(GetYear([Year]) = [Parameters.Year], [Consumption], 0.0))"
+            calculatedField4.Expression = "ToDouble(Iif(GetYear([Year]) = [Parameters.Year], [Consumption], 0.0))"
             calculatedField4.Name = "YearConsumption"
             Me.dsConsumptionTotal.CalculatedFields.AddRange(New DevExpress.DashboardCommon.CalculatedField() {calculatedField1, calculatedField2, calculatedField3, calculatedField4})
             Me.dsConsumptionTotal.ComponentName = "dsConsumptionTotal"
@@ -166,7 +166,7 @@ Namespace DashboardMainDemo.Dashboards
             ' 
             ' dsConsumptionBySector
             ' 
-            calculatedField5.Expression = "ToDecimal(Iif(GetYear([Year]) = [Parameters.Year], [Consumption], 0.0))"
+            calculatedField5.Expression = "ToDouble(Iif(GetYear([Year]) = [Parameters.Year], [Consumption], 0.0))"
             calculatedField5.Name = "YearConsumption"
             Me.dsConsumptionBySector.CalculatedFields.AddRange(New DevExpress.DashboardCommon.CalculatedField() {calculatedField5})
             Me.dsConsumptionBySector.ComponentName = "dsConsumptionBySector"

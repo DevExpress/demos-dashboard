@@ -14,8 +14,7 @@
         config.Register(new DxResource("./Content/enable-mobile.js", 805));
     })
 
-<DxDashboard Endpoint="dashboardControl"
-             WorkingMode="WorkingMode.ViewerOnly"
+<DxDashboard WorkingMode="WorkingMode.ViewerOnly"
              @bind-DashboardId="@dashboardId"
              style="width: 100%; height: 100%;">
     <DxJSCustomization Identifier="dxDemo.DashboardJsEvents"></DxJSCustomization>

@@ -1,174 +1,150 @@
 Imports System
 Imports System.Data
 Imports System.Collections.Generic
-Imports DevExpress.Data.Utils
 
 Namespace DashboardMainDemo
-
     Public Class SalesDetailsDataGenerator
-        Inherits DashboardMainDemo.SalesDataGenerator
-
+        Inherits SalesDataGenerator
         Public Class DataItem
-
             Private retTarget As Integer
-
             Private ret As Integer
-
             Private uSoldTarget As Integer
-
             Private uSold As Integer
-
             Private uReceived As Integer
-
             Private revTarget As Decimal
-
             Private rev As Decimal
-
-            Private curtDate As System.DateTime
-
+            Private curtDate As Date
             Private prod As String
-
             Private cat As String
-
             Private st As String
 
             Public Property State As String
                 Get
-                    Return Me.st
+                    Return st
                 End Get
-
-                Set(ByVal value As String)
-                    Me.st = value
+                Set(value As String)
+                    st = value
                 End Set
             End Property
-
             Public Property Category As String
                 Get
-                    Return Me.cat
+                    Return cat
                 End Get
-
-                Set(ByVal value As String)
-                    Me.cat = value
+                Set(value As String)
+                    cat = value
                 End Set
             End Property
-
             Public Property Product As String
                 Get
-                    Return Me.prod
+                    Return prod
                 End Get
-
-                Set(ByVal value As String)
-                    Me.prod = value
+                Set(value As String)
+                    prod = value
                 End Set
             End Property
-
-            Public Property CurrentDate As DateTime
+            Public Property CurrentDate As Date
                 Get
-                    Return Me.curtDate
+                    Return curtDate
                 End Get
-
-                Set(ByVal value As DateTime)
-                    Me.curtDate = value
+                Set(value As Date)
+                    curtDate = value
                 End Set
             End Property
-
             Public Property Revenue As Decimal
                 Get
-                    Return Me.rev
+                    Return rev
                 End Get
-
-                Set(ByVal value As Decimal)
-                    Me.rev = value
+                Set(value As Decimal)
+                    rev = value
                 End Set
             End Property
-
             Public Property RevenueTarget As Decimal
                 Get
-                    Return Me.revTarget
+                    Return revTarget
                 End Get
-
-                Set(ByVal value As Decimal)
-                    Me.revTarget = value
+                Set(value As Decimal)
+                    revTarget = value
                 End Set
             End Property
-
             Public Property UnitsSold As Integer
                 Get
-                    Return Me.uSold
+                    Return uSold
                 End Get
-
-                Set(ByVal value As Integer)
-                    Me.uSold = value
+                Set(value As Integer)
+                    uSold = value
                 End Set
             End Property
-
             Public Property UnitsSoldTarget As Integer
                 Get
-                    Return Me.uSoldTarget
+                    Return uSoldTarget
                 End Get
-
-                Set(ByVal value As Integer)
-                    Me.uSoldTarget = value
+                Set(value As Integer)
+                    uSoldTarget = value
                 End Set
             End Property
-
             Public Property Returns As Integer
                 Get
-                    Return Me.ret
+                    Return ret
                 End Get
-
-                Set(ByVal value As Integer)
-                    Me.ret = value
+                Set(value As Integer)
+                    ret = value
                 End Set
             End Property
-
             Public Property ReturnsTarget As Integer
                 Get
-                    Return Me.retTarget
+                    Return retTarget
                 End Get
-
-                Set(ByVal value As Integer)
-                    Me.retTarget = value
+                Set(value As Integer)
+                    retTarget = value
                 End Set
             End Property
-
             Public Property UnitsReceived As Integer
                 Get
-                    Return Me.uReceived
+                    Return uReceived
                 End Get
-
-                Set(ByVal value As Integer)
-                    Me.uReceived = value
+                Set(value As Integer)
+                    uReceived = value
                 End Set
             End Property
         End Class
 
-        Private ReadOnly dat As System.Collections.Generic.List(Of DashboardMainDemo.SalesDetailsDataGenerator.DataItem) = New System.Collections.Generic.List(Of DashboardMainDemo.SalesDetailsDataGenerator.DataItem)()
+        Private ReadOnly dat As List(Of DataItem) = New List(Of DataItem)()
 
-        Public ReadOnly Property Data As IEnumerable(Of DashboardMainDemo.SalesDetailsDataGenerator.DataItem)
+        Public ReadOnly Property Data As IEnumerable(Of DataItem)
             Get
-                Return Me.dat
+                Return dat
             End Get
         End Property
 
-        Public Sub New(ByVal dataSet As System.Data.DataSet)
+        Public Sub New(dataSet As DataSet)
             MyBase.New(dataSet)
         End Sub
-
-        Protected Overrides Sub Generate(ByVal context As DashboardMainDemo.SalesDataGenerator.Context)
-            Dim rand As DevExpress.Data.Utils.NonCryptographicRandom = Me.Random
-            Dim year As Integer = System.DateTime.Today.Year - 1
+        Protected Overrides Sub Generate(context As Context)
+            Dim rand = Random
+            Dim year = Date.Today.Year - 1
             For month As Integer = 1 To 12
-                Dim _date As System.DateTime = New System.DateTime(year, month, 1)
-                context.UnitsSoldGenerator.[Next]()
-                Dim uSold As Integer = context.UnitsSoldGenerator.UnitsSold
-                Dim uSoldTarget As Integer = context.UnitsSoldGenerator.UnitsSoldTarget
-                Dim ret As Integer = CInt(System.Math.Round(uSold * rand.NextDouble() * 0.5))
-                Dim retTarget As Integer = CInt(System.Math.Round(uSoldTarget * 0.25))
-                Dim uReceived As Integer = uSold + rand.[Next](-2, 3)
-                Dim rev As Decimal =(uSold - ret) * context.ListPrice
-                Dim revTarget As Decimal =(uSoldTarget - retTarget) * context.ListPrice
-                Me.dat.Add(New DashboardMainDemo.SalesDetailsDataGenerator.DataItem With {.State = context.State, .Category = context.CategoryName, .Product = context.ProductName, .CurrentDate = _date, .UnitsSold = uSold, .UnitsSoldTarget = uSoldTarget, .Returns = ret, .ReturnsTarget = retTarget, .Revenue = rev, .RevenueTarget = revTarget, .UnitsReceived = uReceived})
+                Dim _date As Date = New Date(year, month, 1)
+                context.UnitsSoldGenerator.Next()
+                Dim uSold = context.UnitsSoldGenerator.UnitsSold
+                Dim uSoldTarget = context.UnitsSoldGenerator.UnitsSoldTarget
+                Dim ret As Integer = CInt(Math.Round(uSold * rand.NextDouble() * 0.5))
+                Dim retTarget As Integer = Math.Round(uSoldTarget * 0.25)
+                Dim uReceived = uSold + rand.Next(-2, 3)
+                Dim rev = (uSold - ret) * context.ListPrice
+                Dim revTarget = (uSoldTarget - retTarget) * context.ListPrice
+                dat.Add(New DataItem With {
+                    .State = context.State,
+                    .Category = context.CategoryName,
+                    .Product = context.ProductName,
+                    .CurrentDate = _date,
+                    .UnitsSold = uSold,
+                    .UnitsSoldTarget = uSoldTarget,
+                    .Returns = ret,
+                    .ReturnsTarget = retTarget,
+                    .Revenue = rev,
+                    .RevenueTarget = revTarget,
+                    .UnitsReceived = uReceived
+                })
             Next
         End Sub
     End Class
